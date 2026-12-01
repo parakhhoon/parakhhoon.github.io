@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final News Analysis and Report Student Guide — POLS&amp;203 International Relations, Fall 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter','Segoe UI',Arial,sans-serif;
+  --navy:#1B3A5C; --ink:#222; --text:#3a3a3a; --muted:#595959;
+  --rule:#d4d0c8; --cream:#FAFAF5; --paper:#fff;
+  --gold:#B8962E; --gold-bg:#f8f3e4;
+  --forum-green:#6BA876; --inclass-orange:#D09A5C; --ciag-purple:#8B7BA8;
+  --weak-red:#e8d4d4; --strong-green:#d4e8d7;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.62;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px 90px;}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--navy);line-height:1.25;}
+h1{font-size:2.2rem;margin:0 0 4px;}
+h2{font-size:1.42rem;margin:2.2em 0 .5em;padding-bottom:.22em;border-bottom:2px solid var(--gold);}
+h3{font-size:1.1rem;margin:1.5em 0 .35em;}
+h4{font-size:1rem;margin:1.2em 0 .3em;}
+p{margin:.7em 0;}
+header.masthead{background:var(--navy);color:#fff;padding:26px 18px 22px;margin-bottom:0;}
+header.masthead .inner{max-width:1000px;margin:0 auto;}
+header.masthead h1{color:#fff;}
+header.masthead .sub{color:var(--gold-bg);font-size:1rem;margin:2px 0 0;}
+.eyebrow{font-size:1rem;font-weight:700;color:var(--gold-bg);margin:0 0 8px;}
+
+/* tabs */
+.tab-bar{display:flex;flex-wrap:wrap;gap:2px;background:var(--navy);position:sticky;top:0;z-index:20;padding:0 18px;margin:0 -18px 26px;}
+.tab-btn{font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:.02em;background:transparent;color:#cfd8e3;border:0;border-bottom:3px solid transparent;padding:13px 12px;cursor:pointer;}
+.tab-btn:hover{color:#fff;}
+.tab-btn.active{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.07);}
+.tab-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;}
+.js .tab-panel{display:none;}
+.js .tab-panel.active{display:block;}
+.tab-panel{display:block;}
+
+/* components */
+.lede{font-size:1.1rem;color:var(--navy);border-left:4px solid var(--gold);background:var(--gold-bg);padding:14px 18px;margin:18px 0;}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:1rem;background:var(--paper);}
+caption{text-align:left;font-size:1rem;color:var(--muted);padding-bottom:7px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 11px;font-size:1rem;font-weight:700;}
+td{padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top;}
+tbody tr:nth-child(even) td{background:var(--cream);}
+.table-scroll{overflow-x:auto;}
+.card{background:var(--paper);border:1px solid var(--rule);padding:16px 18px;margin:16px 0;}
+.card.navy{border:2px solid var(--navy);}
+.card .hd{background:var(--navy);color:var(--gold-bg);font-weight:700;font-size:1rem;padding:7px 12px;margin:-16px -18px 13px;}
+.warn{border:2px dashed var(--navy);background:var(--gold-bg);padding:13px 16px;margin:18px 0;}
+.starter{background:var(--gold-bg);border-left:4px solid var(--gold);padding:11px 15px;margin:12px 0;}
+.starter .lbl{display:block;font-weight:700;color:var(--navy);font-size:1rem;margin-bottom:5px;}
+.weak,.strong{padding:12px 15px;margin:10px 0;border-left:5px solid;}
+.weak{background:var(--weak-red);border-left-color:#9c5b5b;}
+.strong{background:var(--strong-green);border-left-color:#4f7d5a;}
+.weak .lbl,.strong .lbl{display:block;font-weight:700;font-size:1rem;margin-bottom:6px;color:var(--ink);}
+.pathway-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0;}
+.pathway-card{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--muted);padding:14px 16px;}
+.pathway-card.behind{border-top-color:var(--inclass-orange);}
+.pathway-card.ontrack{border-top-color:var(--forum-green);}
+.pathway-card.ahead{border-top-color:var(--ciag-purple);}
+.pathway-card h3{margin-top:0;font-size:1rem;}
+.pathway-card ol{padding-left:1.15em;margin:.4em 0 0;}
+.sec{border:1px solid var(--rule);background:var(--paper);margin:24px 0;scroll-margin-top:60px;}
+.sec > h2.sec-hd{background:var(--navy);color:#fff;padding:11px 16px;font-family:var(--sans);font-size:1.12rem;font-weight:600;margin:0;border:0;}
+.sec > h2.sec-hd .num{background:var(--gold-bg);color:var(--navy);font-weight:700;font-size:1rem;padding:2px 9px;margin-right:10px;}
+.sec-body{padding:14px 18px 18px;}
+.sec-body h3{margin-top:1.2em;}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none;}
+.jump a{display:inline-block;border:2px solid var(--navy);padding:5px 12px;font-weight:600;text-decoration:none;background:var(--paper);}
+.jump a:hover{background:var(--gold-bg);}
+.chip{display:inline-block;font-size:1rem;font-weight:600;padding:2px 9px;margin:0 5px 5px 0;color:#fff;border-radius:3px;line-height:1.5;}
+.chip.mine{background:#2F6B3C;} a.chip,a.chip:visited{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px;}
+.chip.src{background:#3C6896;} a.chip::after{content:" \2197";} a.chip:focus-visible{outline:3px solid var(--navy);outline-offset:2px;} .key-line{color:var(--text);}
+.chip.ready{background:var(--navy);}
+.chip.opt{background:#5a5a5a;}
+code{background:var(--cream);border:1px solid var(--rule);padding:1px 6px;font-size:1em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere;}
+.cite{overflow-wrap:anywhere;font-family:var(--serif);background:var(--paper);border:1px solid var(--rule);padding:8px 12px;margin:6px 0;padding-left:2.2em;text-indent:-1.6em;}
+details{border:1px solid var(--rule);background:var(--paper);padding:10px 14px;margin:12px 0;}
+summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:1rem;}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+details[open] summary{margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--rule);}
+a{color:var(--navy);text-decoration:underline;text-underline-offset:2px;word-break:break-word;}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+ol,ul{padding-left:1.25em;} li{margin:.3em 0;}
+.countdown-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0;}
+.countdown{background:var(--navy);color:#fff;padding:16px 20px;margin:0;font-family:var(--sans);border-left:5px solid var(--gold);}
+.countdown.secondary{background:#244870;border-left-color:#8bb4de;}
+.countdown.passed{background:#3d4a57;border-left-color:#9aa8b6;}
+.countdown .cd-eyebrow{font-size:1rem;font-weight:700;color:var(--gold-bg);margin-bottom:4px;display:block;}
+.countdown.secondary .cd-eyebrow{color:#d5e4f5;}
+.countdown .big{font-size:1.85rem;font-weight:700;color:var(--gold-bg);display:block;line-height:1.15;margin-bottom:4px;}
+.countdown.secondary .big,.countdown.passed .big{color:#fff;}
+.countdown .cd-detail{font-size:1rem;color:#eef3f8;display:block;line-height:1.38;}
+em,i,cite,address{font-style:normal;}
+.flag{display:inline-block;background:#fff3c4;color:#4a3b00;border:2px dashed #8a6d00;font-weight:700;padding:1px 7px;margin:2px 4px 2px 0;font-size:1rem;}
+.foot{margin-top:50px;padding-top:14px;border-top:1px solid var(--rule);font-size:1rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+@media (max-width:640px){
+  body{font-size:16px;} h1{font-size:1.55rem;}
+  .tab-bar{overflow-x:auto;flex-wrap:nowrap;} .tab-btn{white-space:nowrap;padding:11px 12px;font-size:1rem;}
+  th,td{padding:7px 8px;}
+}
+@media print{
+  body{background:#fff;font-size:11pt;} .tab-bar{display:none;}
+  .tab-panel{display:block!important;page-break-before:always;}
+  details{display:block;} details > *{display:block!important;}
+  header.masthead{background:#fff;color:var(--navy);border-bottom:3px solid var(--navy);}
+  header.masthead h1,header.masthead .sub,header.masthead .eyebrow{color:var(--navy);}
+  a.chip::after{content:" (" attr(href) ")";font-weight:400;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="inner">
+    <p class="eyebrow">POLS&amp;203 International Relations · Online · Fall 2026</p>
+    <h1>Final News Analysis and Report: Student Guide</h1>
+    <p class="sub">News Journal and Report · Due Tue Dec 8 · Canvas is the official source for dates</p>
+    <p class="sub">Unofficial study guide. Canvas and the assignment govern.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="tab-bar" role="tablist" aria-label="Guide sections">
+  <button class="tab-btn active" role="tab" aria-selected="true" id="tab-start" aria-controls="panel-start" data-tab="start">Start Here</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-journal" aria-controls="panel-journal" data-tab="journal">The Journal</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-report" aria-controls="panel-report" data-tab="report">The Report</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-sources" aria-controls="panel-sources" data-tab="sources">Sources &amp; Citations</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-ai" aria-controls="panel-ai" data-tab="ai">AI &amp; Integrity</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-grade" aria-controls="panel-grade" data-tab="grade">How It's Graded</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-dates" aria-controls="panel-dates" data-tab="dates">Deadlines</button>
+</nav>
+
+<!-- ══════════ TAB 1: START HERE ══════════ -->
+<section class="tab-panel active" id="panel-start" role="tabpanel" aria-labelledby="tab-start" tabindex="0">
+
+<div class="countdown-grid cd-grid" role="timer" aria-label="Time left until the final News Analysis and Report is due">
+  <div class="countdown">
+    <span class="cd-eyebrow">Final News Analysis and Report</span>
+    <span class="big">Due Tue Dec 8</span>
+    <span class="cd-detail">11:59 pm Pacific time (check Canvas)</span>
+  </div>
+</div>
+
+<div class="lede">The final report is the end point of your News Journal. You follow international news all quarter, write it up in a journal, then pull your stories into three themes and analyze them with IR concepts. It is worth 150 points. Turn it in as one document, on Canvas.</div>
+
+<div class="card navy"><div class="hd">What you turn in</div>
+<ul style="margin:0;">
+<li><strong>One document</strong> that holds your journal and your report (Task 1 of the assignment).</li>
+<li><strong>File name:</strong> <code>yourlastname.firstname.newsjournalreport.pols203fall2026</code> (for example, <code>smith.james.newsjournalreport.pols203fall2026</code>), as a Word file or a Google Doc.</li>
+<li><strong>Where:</strong> on Canvas (Task 5). Share the document the way the assignment instructions in Canvas say.</li>
+<li><strong>Your AI declaration</strong> goes at the top. See the AI &amp; Integrity tab.</li>
+</ul>
+</div>
+
+<h2>The five tasks at a glance</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 1. What each task in the assignment asks for. The full wording is in the assignment guidelines in Canvas.</caption>
+<thead><tr><th style="width:22%">Task</th><th>What it asks</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Set up</strong></td><td>Create the document and name the file as shown above.</td></tr>
+<tr><td><strong>2. Journal</strong></td><td>Each week, read 3–4 articles that show different aspects of one issue. Write a summary of the issue, a synthesis of the reports with notes on your sources, and an analysis tied to course themes. See The Journal tab.</td></tr>
+<tr><td><strong>3. Contrasting IR perspectives</strong></td><td>After you have 6–9 articles on one issue or theme, apply different levels of analysis, actors and interests, identities and relationships (short and longer term). Contrast IR approaches and concepts. See The Report tab.</td></tr>
+<tr><td><strong>4. Synthesis and emerging trends</strong></td><td>For the final report, consolidate your stories around three themes. In each theme, critically analyze two or three sub-issues or angles, using course readings, IR and foreign policy analysis, and peer-reviewed articles. See The Report tab.</td></tr>
+<tr><td><strong>5. Submit</strong></td><td>Turn in the final report and the news journal on Canvas.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>How your work connects</h2>
+<p>Your journal, the News Analysis forums, IA #2 and this report are not four separate jobs. Plan once and use the work twice. The <a href="../">IA #2 Student Guide</a> shows the same connections from the IA #2 side.</p>
+<div class="table-scroll">
+<table>
+<caption>Table 2. How each piece of coursework feeds the report.</caption>
+<thead><tr><th style="width:26%">Your work</th><th>How it feeds the report</th></tr></thead>
+<tbody>
+<tr><td><span class="chip mine">News Journal entries</span></td><td>The raw material. Your 6–9 articles on a theme come from here, along with your notes on each source.</td></tr>
+<tr><td><span class="chip mine">News Analysis forums</span></td><td>Your posts show which topics you already analyze well. Start your themes from the strongest.</td></tr>
+<tr><td><span class="chip mine">Mid-quarter report</span></td><td>Any feedback you received on it applies here. Read it before you plan your themes.</td></tr>
+<tr><td><span class="chip mine">IA #2 essays</span></td><td>Evidence and theory you build for an essay can serve the report if the topic fits. Say so when you reuse your own work.</td></tr>
+<tr><td><span class="chip mine">Exit Interview</span></td><td>Your reflection on the course lives there, so the report does not need a separate one.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card navy">
+<div class="hd">Reusing your own work</div>
+<p style="margin:0;">Reuse your sources and your ideas freely. If you reuse your own sentences from another assignment, say so in the text (for example, "in my News Journal entry for October 12, I argued...") and add something new: a newer source, a later date, or a different theory. Copying paragraphs forward without new analysis is not synthesis.</p>
+</div>
+</section>
+
+<!-- ══════════ TAB 2: THE JOURNAL ══════════ -->
+<section class="tab-panel" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" tabindex="0">
+
+<h2>One journal entry, every week</h2>
+<p>Each week, read 3–4 articles that show different aspects of one issue. Then write one entry with three parts.</p>
+<div class="table-scroll">
+<table>
+<caption>Table 1. The three parts of a journal entry, as the assignment sets them.</caption>
+<thead><tr><th style="width:24%">Part</th><th>What it contains</th></tr></thead>
+<tbody>
+<tr><td><strong>a) Summary</strong></td><td>A statement of the issue: why it matters (its salience) and what is at stake (its significance).</td></tr>
+<tr><td><strong>b) Synthesis</strong></td><td>What the reports say together, and what each source adds. For each source, give a brief background on the outlet and any bias you can discern.</td></tr>
+<tr><td><strong>c) Analysis</strong></td><td>The broader significance of the issue from the perspective of course themes and material.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Say something specific about each source</h3>
+<div class="weak"><span class="lbl">Too general</span>"This outlet is biased." (No evidence, and no way to check it.)</div>
+<div class="strong"><span class="lbl">Specific</span>"[Outlet] is a [country] [kind of outlet] funded by [source]. In this story it quotes [who] and does not quote [who]. It describes [event] as [word it uses]. A reader should check [claim] against [another source]."</div>
+
+<h3>Starter frames for the analysis (part c)</h3>
+<div class="starter"><span class="lbl">Stuck? Try starting with</span>"A realist reading of this story expects ___ because ___. A liberal reading expects ___ because ___. The stories I read this week support the ___ reading better, because ___."</div>
+
+<h3>Samples</h3>
+<p>The assignment links a <a href="https://docs.google.com/document/d/1EGCd8n-LbqoJoZmCWn2iemih-i3n2Zsli-mc-8CKIHk/edit?usp=sharing">sample journal entry</a>. It comes from an earlier course and an earlier rubric. Use it to see the format, not as a model of a top-scoring entry. Your entries should follow the three parts above and the rubric on the How It's Graded tab.</p>
+</section>
+
+<!-- ══════════ TAB 3: THE REPORT ══════════ -->
+<section class="tab-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0">
+
+<h2>From journal to report</h2>
+<p>The report does two jobs. First (Task 3), it contrasts IR perspectives on an issue you have followed. Second (Task 4), it consolidates your stories into three themes and looks ahead.</p>
+
+<h3>Step 1. Choose your three themes</h3>
+<p>Read back through your journal. Look for three issues or patterns that show up in more than one entry. Each theme should have 6–9 articles behind it (Task 3), so choose the issues you followed most.</p>
+
+<h3>Step 2. For each theme, analyze two or three sub-issues</h3>
+<p>A sub-issue is one angle on the theme: one actor, one dispute, one policy, one affected group. Analyze each one critically. Say what the evidence shows, what it does not show, and whose view each source represents.</p>
+
+<h3>Step 3. Contrast IR perspectives</h3>
+<div class="table-scroll">
+<table>
+<caption>Table 1. Questions each lens asks of the same story. Use the lenses that fit your theme.</caption>
+<thead><tr><th style="width:26%">Lens</th><th>What it asks</th></tr></thead>
+<tbody>
+<tr><td><strong>Realism</strong></td><td>Who has power? How do states protect their security and interests?</td></tr>
+<tr><td><strong>Liberalism</strong></td><td>Do institutions, rules, trade or cooperation explain what happened?</td></tr>
+<tr><td><strong>Constructivism</strong></td><td>Do ideas, norms and identities explain what the actors did?</td></tr>
+<tr><td><strong>Marxist and world-systems approaches</strong></td><td>Who gains and who loses in the world economy? How does that shape the story?</td></tr>
+<tr><td><strong>Non-Western and global perspectives</strong></td><td>Whose view is missing from the stories you read? How does it change the picture?</td></tr>
+</tbody>
+</table>
+</div>
+<p>Task 3 also asks you to apply different levels of analysis (an individual leader, a government and its domestic politics, the international system), different actors and interests, and short- and longer-term relationships. Name the level you are using in each paragraph. The Framework tab of the <a href="../">IA #2 Student Guide</a> explains the levels with examples.</p>
+<p>Contrast means setting two lenses against the same evidence and saying which fits better. Describing each lens one after the other is not contrast.</p>
+
+<h3>Step 4. Name the cross-cutting areas and what comes next</h3>
+<p>The assignment asks the report to bring out themes that cut across your stories and areas for your further analysis. Close with what the three themes share, one trend you expect to continue, and one question you would study next.</p>
+
+<h3>A skeleton you can paste in</h3>
+<div class="table-scroll">
+<table>
+<caption>Table 2. One way to organize the report. The assignment does not require these headings.</caption>
+<thead><tr><th style="width:26%">Section</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td>Introduction</td><td>Your three themes, in one claim each.</td></tr>
+<tr><td>Theme 1, 2, 3</td><td>Two or three sub-issues each. For each: evidence from your articles, a course concept, a contrast between two lenses, and a judgment.</td></tr>
+<tr><td>Cross-cutting areas and emerging trends</td><td>What the themes share; what to watch; what you would study next.</td></tr>
+<tr><td>Works Cited</td><td>Every source you used. See the Sources &amp; Citations tab.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The assignment guidelines do not set a length for the report. If the guidelines in Canvas now give one, follow Canvas.</p>
+<p>The assignment links an <a href="https://docs.google.com/document/d/19R77tINSljhtP9BUPUt8f-hvltLhEQ0NV9MgzGwtJtM/edit?usp=sharing">example of a global perspectives report</a>. It comes from an earlier course and an earlier rubric. Use it to see the format, not as a model of a top-scoring report.</p>
+</section>
+
+<!-- ══════════ TAB 4: SOURCES & CITATIONS ══════════ -->
+<section class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
+
+<h2>Where to find the news</h2>
+<ul>
+<li>You can follow international news without a paywall. The SPSCC library offers a free <a href="https://library.spscc.edu/guides/databases/nyt">New York Times subscription</a>. Register with your SPSCC email.</li>
+<li>The assignment guidelines in Canvas list the library's news databases: NewsBank America's News, National Newspapers and Western Newsstand, and Newspaper Source. Use the links in that document. They ask you to sign in through the library.</li>
+</ul>
+
+<h2>Choose sources that let you compare</h2>
+<ul>
+<li><strong>Read different aspects of one issue.</strong> The assignment asks for 3–4 articles a week that show different aspects of the issue. Two articles that repeat each other count as one.</li>
+<li><strong>Know whose view each source gives.</strong> Say who owns or funds the outlet, who it quotes, and who it leaves out.</li>
+<li><strong>Add course readings and analysis to the report.</strong> Task 4 asks you to use course readings, IR and foreign policy analysis, and peer-reviewed articles, not only news.</li>
+<li><strong>Date every fact.</strong> News changes. Give the date of each story you rely on.</li>
+<li><strong>Say what is claimed and what is decided.</strong> A government's statement, a lawsuit, a court order and a finding are different things. Use the word that matches.</li>
+</ul>
+
+<h2>Your Works Cited</h2>
+<ul>
+<li><strong>Where:</strong> at the end of your report.</li>
+<li><strong>What:</strong> every source you cite, from journal entries and from the report.</li>
+<li><strong>Style:</strong> MLA 9, as in your IAs. Each entry needs a working link. In MLA, titles of whole works are italicized; use italics in your own document. This guide shows them in plain type.</li>
+<li><strong>In the text:</strong> author or outlet plus the date, as in the frame below.</li>
+</ul>
+<div class="cite">Last name, First name. "Title of Article." Name of Outlet, Day Month Year, URL.</div>
+<p>Replace each part with the real details from your article. If there is no author, start with the title.</p>
+</section>
+
+<!-- ══════════ TAB 5: AI & INTEGRITY ══════════ -->
+<section class="tab-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0">
+
+<h2>The declaration</h2>
+<p>The assignment guidelines start with an AI use declaration. Fill it in at the top of your document, whether or not you used AI. Sign it by typing your name.</p>
+<ul>
+<li><strong>AI is a tool, not a source.</strong> You cannot cite an AI tool as evidence.</li>
+<li><strong>Verify every fact AI gave you.</strong> Find it in the article or the reading itself, and note the page, section or timestamp.</li>
+<li><strong>Disclose what you used it for.</strong> The declaration lists the options. If your use does not fit them, describe it.</li>
+<li><strong>The declaration says</strong> that undisclosed or unverified AI use counts as plagiarism and triggers a review. Read it before you sign.</li>
+</ul>
+<p>The full rules are in the Plagiarism, Citation, and AI Use Policy linked in your assignment. The <a href="https://sites.google.com/view/pols/home">Plagiarism and Citation Guide</a> explains them with examples.</p>
+
+<h2>Where AI is risky in this assignment</h2>
+<ul>
+<li><strong>Invented stories.</strong> AI tools sometimes make up articles, quotes and dates. Open every article yourself before you cite it.</li>
+<li><strong>Journal entries.</strong> The journal is where you build your own view over the quarter. The report draws on it, so entries you did not write weaken the report.</li>
+<li><strong>Source notes.</strong> A note on a source's background and bias needs you to have read the source.</li>
+</ul>
+<div class="card navy">
+<div class="hd">If you are unsure</div>
+<p style="margin:0;">Disclose it. Honest disclosure is always better than leaving it out. Ask your instructor before you submit if your situation does not fit the declaration.</p>
+</div>
+</section>
+
+<!-- ══════════ TAB 6: HOW IT'S GRADED ══════════ -->
+<section class="tab-panel" id="panel-grade" role="tabpanel" aria-labelledby="tab-grade" tabindex="0">
+
+<h2>The rubric: five rows, 150 points</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 1. The final report rubric. Canvas shows the full description for each level.</caption>
+<thead><tr><th style="width:26%">Row</th><th style="width:9%">Points</th><th>What the row looks at</th></tr></thead>
+<tbody>
+<tr><td>Integration of Concepts</td><td>35</td><td>Applying relevant IR concepts and theories throughout the report, with accuracy.</td></tr>
+<tr><td>Critical Evaluation</td><td>35</td><td>Evaluating your stories with insight and support, and showing why they matter in the context of IR.</td></tr>
+<tr><td>Sources and Evidence</td><td>25</td><td>Using varied, credible articles that show different aspects of each issue; a brief background and bias note for each source; course readings and IR or peer-reviewed analysis in the report; complete and consistent citations.</td></tr>
+<tr><td>Structure and Format</td><td>25</td><td>Following the assignment format (file name, weekly entries, the three-theme report) and organizing the report so it is clear and easy to follow.</td></tr>
+<tr><td>Synthesis and Emerging Trends</td><td>30</td><td>Consolidating your stories into three clear themes, analyzing two or three sub-issues in each, contrasting IR perspectives, and naming cross-cutting areas for further analysis.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>The five levels</h3>
+<p>Each row is scored on five levels: Excellent, Proficient, Basic, Below Expectations and Missing.</p>
+<div class="table-scroll">
+<table>
+<caption>Table 2. Share of a row's points at each level.</caption>
+<thead><tr><th>Level</th><th>Share of the row's points</th></tr></thead>
+<tbody>
+<tr><td>Excellent</td><td>90% to 100%</td></tr>
+<tr><td>Proficient</td><td>84% up to 90%</td></tr>
+<tr><td>Basic</td><td>70% up to 84%</td></tr>
+<tr><td>Below Expectations</td><td>Above 0 up to 70%</td></tr>
+<tr><td>Missing</td><td>0</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Check before you submit</h3>
+<div class="card navy">
+<div class="hd">Pre-submission check</div>
+<ol style="margin:0;">
+<li><strong>Three themes</strong>, each with two or three sub-issues.</li>
+<li><strong>At least two lenses set against the same evidence</strong> in each theme, and a judgment about which fits better.</li>
+<li><strong>Each journal entry has its three parts</strong> and a note on each source.</li>
+<li><strong>Every source is cited</strong> in MLA 9 with a working link and a date.</li>
+<li><strong>Course readings and analysis</strong> appear in the report, not only news.</li>
+<li><strong>Cross-cutting areas and a next question</strong> close the report.</li>
+<li><strong>AI declaration signed</strong> at the top.</li>
+<li><strong>File named as the assignment says</strong>, and submitted on Canvas.</li>
+</ol>
+</div>
+<p style="color:var(--muted);">The rubric in Canvas governs. This tab explains it.</p>
+</section>
+
+<!-- ══════════ TAB 7: DEADLINES ══════════ -->
+<section class="tab-panel" id="panel-dates" role="tabpanel" aria-labelledby="tab-dates" tabindex="0">
+<div class="countdown-grid cd-grid" role="timer" aria-label="Time left until the final News Analysis and Report is due">
+  <div class="countdown">
+    <span class="cd-eyebrow">Final News Analysis and Report</span>
+    <span class="big">Due Tue Dec 8</span>
+    <span class="cd-detail">11:59 pm Pacific time (check Canvas)</span>
+  </div>
+</div>
+
+<h2>What's left</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 1. Remaining deadlines. Canvas is the official source; if this table and Canvas disagree, Canvas wins.</caption>
+<thead><tr><th style="width:22%">Due</th><th>Item</th></tr></thead>
+<tbody>
+<tr><td>Sat Dec 5</td><td>Late work submission form</td></tr>
+<tr><td>Sun Dec 6</td><td>Exit Interview &amp; Course Feedback (30 points), 11:59 pm</td></tr>
+<tr><td>Mon Dec 7</td><td><span class="chip ready">IA #2</span> <strong>Second Integrated Assignment: Final</strong> (100 points), 11:59 pm Pacific (with the signed declaration, reflection and any AI log inside the document)</td></tr>
+<tr><td><strong>Tue Dec 8</strong></td><td>Final International News Analysis and Report (150 points), 11:59 pm</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p style="margin:0;"><strong>Watch the last three days.</strong> The Exit Interview (Sun Dec 6), the IA #2 final (Mon Dec 7) and this report (Tue Dec 8) are due on consecutive days. Pick your three themes and choose your sources before the IA #2 final, so the last day is for writing and checking.</p>
+</div>
+
+<h2>A workable schedule</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 2. One way to spread the work. Adjust to your own week.</caption>
+<thead><tr><th style="width:22%">When</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td>Now to Fri Dec 4</td><td>Read back through your journal and choose your three themes. For each, list the articles behind it and the two or three sub-issues.</td></tr>
+<tr><td>Sat Dec 5 – Sun Dec 6</td><td>Draft the theme sections. Set two lenses against the same evidence in each. Exit Interview due Sunday.</td></tr>
+<tr><td>Mon Dec 7</td><td>IA #2 final due. Keep the report moving: write the cross-cutting section and start the Works Cited.</td></tr>
+<tr><td>Tue Dec 8</td><td>Run the pre-submission check (How It's Graded tab). Complete the AI declaration. Submit on Canvas.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="foot"><span>POLS&amp;203 · Fall 2026 · News Report Student Guide · Unofficial study guide. Canvas and the assignment govern.</span><span>v1.0 · Dec 1, 2026 · built from News_Guide_Body.html</span></div>
+</div>
+
+
+<script>
+document.documentElement.classList.add('js');
+var tabs=[].slice.call(document.querySelectorAll('.tab-btn'));
+function selectTab(btn,focus){
+  tabs.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false');b.setAttribute('tabindex','-1');});
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');btn.removeAttribute('tabindex');
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  if(focus)btn.focus();
+}
+tabs.forEach(function(btn,i){
+  if(!btn.classList.contains('active'))btn.setAttribute('tabindex','-1');
+  btn.addEventListener('click',function(){selectTab(btn);window.scrollTo({top:0,behavior:'instant'});});
+  btn.addEventListener('keydown',function(e){
+    var j=null;
+    if(e.key==='ArrowRight')j=(i+1)%tabs.length; else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+    else if(e.key==='Home')j=0; else if(e.key==='End')j=tabs.length-1;
+    if(j!==null){e.preventDefault();selectTab(tabs[j],true);}
+  });
+});
+/* Deadline (filled by the build script). 11:59 pm Pacific time; the offset is set in build_ia2_203_guide.py each term. */
+var TZ='America/Los_Angeles', PST='-08:00';
+function fmt(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:TZ});}
+function pday(d){return d.toLocaleDateString('en-US',{timeZone:TZ});}
+function updateCountdown(){
+  var now=new Date();
+  function n(x,w){return x+' '+w+(x===1?'':'s');}
+  var target=new Date('2026-12-08T23:59:00'+PST), ms=target-now, cls='countdown', big, detail;
+  var when=fmt(target)+', 11:59 pm Pacific time';
+  if(ms<=0){cls='countdown passed';big='Closed';detail='Was due '+when+'.';}
+  else{
+    var d=Math.floor(ms/86400000), h=Math.floor((ms%86400000)/3600000), m=Math.floor((ms%3600000)/60000);
+    var left=(h>0?n(h,'hour')+', ':'')+n(m,'minute')+' left';
+    big = pday(now)===pday(target) ? 'Due today: '+left : (d>=1 ? n(d,'day')+', '+n(h,'hour') : 'Due tomorrow: '+left);
+    detail='Due '+when+' (check Canvas)';
+  }
+  var card='<div class="'+cls+'"><span class="cd-eyebrow">Final News Analysis and Report</span><span class="big">'+big+'</span><span class="cd-detail">'+detail+'</span></div>';
+  [].forEach.call(document.querySelectorAll('.cd-grid'),function(el){if(el.innerHTML!==card)el.innerHTML=card;});
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',updateCountdown);}else{updateCountdown();}
+setInterval(updateCountdown,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)updateCountdown();});
+</script>
+</body>
+</html>

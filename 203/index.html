@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA #2 Student Guide — POLS&amp;203 International Relations, Fall 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'Inter','Segoe UI',Arial,sans-serif;
+  --navy:#1B3A5C; --ink:#222; --text:#3a3a3a; --muted:#595959;
+  --rule:#d4d0c8; --cream:#FAFAF5; --paper:#fff;
+  --gold:#B8962E; --gold-bg:#f8f3e4;
+  --forum-green:#6BA876; --inclass-orange:#D09A5C; --ciag-purple:#8B7BA8;
+  --weak-red:#e8d4d4; --strong-green:#d4e8d7;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--cream);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.62;}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px 90px;}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--navy);line-height:1.25;}
+h1{font-size:2.2rem;margin:0 0 4px;}
+h2{font-size:1.42rem;margin:2.2em 0 .5em;padding-bottom:.22em;border-bottom:2px solid var(--gold);}
+h3{font-size:1.1rem;margin:1.5em 0 .35em;}
+h4{font-size:1rem;margin:1.2em 0 .3em;}
+p{margin:.7em 0;}
+header.masthead{background:var(--navy);color:#fff;padding:26px 18px 22px;margin-bottom:0;}
+header.masthead .inner{max-width:1000px;margin:0 auto;}
+header.masthead h1{color:#fff;}
+header.masthead .sub{color:var(--gold-bg);font-size:1rem;margin:2px 0 0;}
+.eyebrow{font-size:1rem;font-weight:700;color:var(--gold-bg);margin:0 0 8px;}
+
+/* tabs */
+.tab-bar{display:flex;flex-wrap:wrap;gap:2px;background:var(--navy);position:sticky;top:0;z-index:20;padding:0 18px;margin:0 -18px 26px;}
+.tab-btn{font-family:var(--sans);font-size:1rem;font-weight:600;letter-spacing:.02em;background:transparent;color:#cfd8e3;border:0;border-bottom:3px solid transparent;padding:13px 12px;cursor:pointer;}
+.tab-btn:hover{color:#fff;}
+.tab-btn.active{color:#fff;border-bottom-color:var(--gold);background:rgba(255,255,255,.07);}
+.tab-btn:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;}
+.js .tab-panel{display:none;}
+.js .tab-panel.active{display:block;}
+.tab-panel{display:block;}
+
+/* components */
+.lede{font-size:1.1rem;color:var(--navy);border-left:4px solid var(--gold);background:var(--gold-bg);padding:14px 18px;margin:18px 0;}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:1rem;background:var(--paper);}
+caption{text-align:left;font-size:1rem;color:var(--muted);padding-bottom:7px;}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px 11px;font-size:1rem;font-weight:700;}
+td{padding:9px 11px;border-bottom:1px solid var(--rule);vertical-align:top;}
+tbody tr:nth-child(even) td{background:var(--cream);}
+.table-scroll{overflow-x:auto;}
+.card{background:var(--paper);border:1px solid var(--rule);padding:16px 18px;margin:16px 0;}
+.card.navy{border:2px solid var(--navy);}
+.card .hd{background:var(--navy);color:var(--gold-bg);font-weight:700;font-size:1rem;padding:7px 12px;margin:-16px -18px 13px;}
+.warn{border:2px dashed var(--navy);background:var(--gold-bg);padding:13px 16px;margin:18px 0;}
+.starter{background:var(--gold-bg);border-left:4px solid var(--gold);padding:11px 15px;margin:12px 0;}
+.starter .lbl{display:block;font-weight:700;color:var(--navy);font-size:1rem;margin-bottom:5px;}
+.weak,.strong{padding:12px 15px;margin:10px 0;border-left:5px solid;}
+.weak{background:var(--weak-red);border-left-color:#9c5b5b;}
+.strong{background:var(--strong-green);border-left-color:#4f7d5a;}
+.weak .lbl,.strong .lbl{display:block;font-weight:700;font-size:1rem;margin-bottom:6px;color:var(--ink);}
+.pathway-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0;}
+.pathway-card{background:var(--paper);border:1px solid var(--rule);border-top:5px solid var(--muted);padding:14px 16px;}
+.pathway-card.behind{border-top-color:var(--inclass-orange);}
+.pathway-card.ontrack{border-top-color:var(--forum-green);}
+.pathway-card.ahead{border-top-color:var(--ciag-purple);}
+.pathway-card h3{margin-top:0;font-size:1rem;}
+.pathway-card ol{padding-left:1.15em;margin:.4em 0 0;}
+.sec{border:1px solid var(--rule);background:var(--paper);margin:24px 0;scroll-margin-top:60px;}
+.sec > h2.sec-hd{background:var(--navy);color:#fff;padding:11px 16px;font-family:var(--sans);font-size:1.12rem;font-weight:600;margin:0;border:0;}
+.sec > h2.sec-hd .num{background:var(--gold-bg);color:var(--navy);font-weight:700;font-size:1rem;padding:2px 9px;margin-right:10px;}
+.sec-body{padding:14px 18px 18px;}
+.sec-body h3{margin-top:1.2em;}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none;}
+.jump a{display:inline-block;border:2px solid var(--navy);padding:5px 12px;font-weight:600;text-decoration:none;background:var(--paper);}
+.jump a:hover{background:var(--gold-bg);}
+.chip{display:inline-block;font-size:1rem;font-weight:600;padding:2px 9px;margin:0 5px 5px 0;color:#fff;border-radius:3px;line-height:1.5;}
+.chip.mine{background:#2F6B3C;} a.chip,a.chip:visited{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px;}
+.chip.src{background:#3C6896;} a.chip::after{content:" \2197";} a.chip:focus-visible{outline:3px solid var(--navy);outline-offset:2px;} .key-line{color:var(--text);}
+.chip.ready{background:var(--navy);}
+.chip.opt{background:#5a5a5a;}
+code{background:var(--cream);border:1px solid var(--rule);padding:1px 6px;font-size:1em;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere;}
+.cite{overflow-wrap:anywhere;font-family:var(--serif);background:var(--paper);border:1px solid var(--rule);padding:8px 12px;margin:6px 0;padding-left:2.2em;text-indent:-1.6em;}
+details{border:1px solid var(--rule);background:var(--paper);padding:10px 14px;margin:12px 0;}
+summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:1rem;}
+summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+details[open] summary{margin-bottom:9px;padding-bottom:7px;border-bottom:1px solid var(--rule);}
+a{color:var(--navy);text-decoration:underline;text-underline-offset:2px;word-break:break-word;}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+ol,ul{padding-left:1.25em;} li{margin:.3em 0;}
+.countdown-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:16px 0;}
+.countdown{background:var(--navy);color:#fff;padding:16px 20px;margin:0;font-family:var(--sans);border-left:5px solid var(--gold);}
+.countdown.secondary{background:#244870;border-left-color:#8bb4de;}
+.countdown.passed{background:#3d4a57;border-left-color:#9aa8b6;}
+.countdown .cd-eyebrow{font-size:1rem;font-weight:700;color:var(--gold-bg);margin-bottom:4px;display:block;}
+.countdown.secondary .cd-eyebrow{color:#d5e4f5;}
+.countdown .big{font-size:1.85rem;font-weight:700;color:var(--gold-bg);display:block;line-height:1.15;margin-bottom:4px;}
+.countdown.secondary .big,.countdown.passed .big{color:#fff;}
+.countdown .cd-detail{font-size:1rem;color:#eef3f8;display:block;line-height:1.38;}
+em,i,cite,address{font-style:normal;}
+.flag{display:inline-block;background:#fff3c4;color:#4a3b00;border:2px dashed #8a6d00;font-weight:700;padding:1px 7px;margin:2px 4px 2px 0;font-size:1rem;}
+.foot{margin-top:50px;padding-top:14px;border-top:1px solid var(--rule);font-size:1rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+@media (max-width:640px){
+  body{font-size:16px;} h1{font-size:1.55rem;}
+  .tab-bar{overflow-x:auto;flex-wrap:nowrap;} .tab-btn{white-space:nowrap;padding:11px 12px;font-size:1rem;}
+  th,td{padding:7px 8px;}
+}
+@media print{
+  body{background:#fff;font-size:11pt;} .tab-bar{display:none;}
+  .tab-panel{display:block!important;page-break-before:always;}
+  details{display:block;} details > *{display:block!important;}
+  header.masthead{background:#fff;color:var(--navy);border-bottom:3px solid var(--navy);}
+  header.masthead h1,header.masthead .sub,header.masthead .eyebrow{color:var(--navy);}
+  a.chip::after{content:" (" attr(href) ")";font-weight:400;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="inner">
+    <p class="eyebrow">POLS&amp;203 International Relations · Online · Fall 2026</p>
+    <h1>IA #2 Student Guide</h1>
+    <p class="sub">Second Integrated Assignment · Outline due Thu Dec 3 · Final due Mon Dec 7 · Canvas is the official source for dates </p>
+    <p class="sub">Unofficial study guide. Canvas and the IA #2 assignment govern.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="tab-bar" role="tablist" aria-label="Guide sections">
+  <button class="tab-btn active" role="tab" aria-selected="true" id="tab-start" aria-controls="panel-start" data-tab="start">Start Here</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-walk" aria-controls="panel-walk" data-tab="walk">Prompt Walkthrough</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-frame" aria-controls="panel-frame" data-tab="frame">Framework</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-sources" aria-controls="panel-sources" data-tab="sources">Sources &amp; Citations</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-ai" aria-controls="panel-ai" data-tab="ai">AI &amp; Integrity</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-grade" aria-controls="panel-grade" data-tab="grade">How It's Graded</button>
+  <button class="tab-btn" role="tab" aria-selected="false" id="tab-dates" aria-controls="panel-dates" data-tab="dates">Deadlines</button>
+</nav>
+
+<!-- ══════════ TAB 1: START HERE ══════════ -->
+<section class="tab-panel active" id="panel-start" role="tabpanel" aria-labelledby="tab-start" tabindex="0">
+
+<div class="countdown-grid cd-grid" role="timer" aria-label="Time left until the IA #2 outline and final deadlines">
+  <div class="countdown">
+    <span class="cd-eyebrow">Milestone 1 · IA #2 Outline</span>
+    <span class="big">Due Thu Dec 3</span>
+    <span class="cd-detail">11:59 pm Pacific time (check Canvas)</span>
+  </div>
+  <div class="countdown secondary">
+    <span class="cd-eyebrow">Milestone 2 · IA #2 Final</span>
+    <span class="big">Due Mon Dec 7</span>
+    <span class="cd-detail">11:59 pm Pacific time (check Canvas)</span>
+  </div>
+</div>
+<div class="card navy"><div class="hd">Next up</div><ol id="next-up" style="margin:0;"><li>Make your own copy of the IA #2 Google Doc (the link at the top of the assignment).</li><li>Choose one Part A question and one Part B question (table below).</li><li>Check the Deadlines tab for what is due next.</li></ol></div>
+
+<div class="lede">You write two essays: one from Part A and one from Part B. Each asks you to use IR theories to explain a real problem, weigh the evidence, and reach a judgment you can defend. This tab helps you choose, and shows what you have already done that counts.</div>
+
+<h2>Choose your two questions</h2>
+<p>Pick <strong>one</strong> from Part A and <strong>one</strong> from Part B. Each essay is at least 3 pages, double-spaced.</p>
+<div class="table-scroll">
+<table>
+<caption>Table 1. The five IA #2 questions at a glance. Full walkthroughs are in the Prompt Walkthrough tab.</caption>
+<thead><tr><th style="width:20%">Question</th><th style="width:36%">What you are really answering</th><th style="width:24%">Pick this if…</th><th>Heaviest source</th></tr></thead>
+<tbody>
+<tr><td><strong>A1</strong><br>Gaza and international humanitarian law</td><td>Why have international court orders and warrants had limited effect, and what would improve compliance?</td><td>You liked IA #1's enforcement question, or you follow international law.</td><td>Court orders and legal analysis</td></tr>
+<tr><td><strong>A2</strong><br>Climate: Belém to Antalya</td><td>How did COP30 and COP31 set the stage for 2027 on one issue you choose?</td><td>You want to trace one decision through a negotiation.</td><td>UNFCCC decision texts</td></tr>
+<tr><td><strong>A3</strong><br>AI and cyber conflict</td><td>Is AI changing how states and their proxies run cyber operations, and how confident can we be?</td><td>You like technology, or you want to practice weighing a source with a stake.</td><td>Government advisory and a company report</td></tr>
+<tr><td><strong>B1</strong><br>"Return of Marco Polo's World"</td><td>Does my 2022 argument about a fragmenting world order hold up against 2026?</td><td>You want to argue with your instructor, using evidence.</td><td>A video lecture plus V-Dem data</td></tr>
+<tr><td><strong>B2</strong><br>China: Busan to Washington</td><td>Which of Rudd's ten futures fits U.S.–China relations as of Nov 20, 2026, and would Mearsheimer agree?</td><td>You like a tightly structured prompt with exact page and timestamp locators.</td><td>Rudd, CSIS, two official summit accounts, a lecture</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Work you have already done that counts</h2>
+<p>No new reading needed for these. The evidence is in work you have already submitted.</p>
+<p class="key-line">How to read the tags: <span class="chip mine">Your work</span> is something you already did. <span class="chip src">Source to open</span> is a link, marked with an arrow.</p>
+<div class="table-scroll">
+<table>
+<caption>Table 2. Your earlier coursework, matched to IA #2 steps.</caption>
+<thead><tr><th style="width:30%">Your work</th><th style="width:22%">Feeds</th><th>First move</th></tr></thead>
+<tbody>
+<tr><td><span class="chip mine">International News Journal entries</span></td><td>Any prompt's current-events step</td><td>Search your own entries for your topic. Each entry already has a dated source and, if you followed the source rules, a non-Western outlet. Reuse the source and the idea. If you reuse your own wording, say so (see the connection table below).</td></tr>
+<tr><td><span class="chip mine">IA #1 enforcement question (Option 1)</span></td><td>A1 steps 2–3</td><td>If you answered it, quote your own IA #1 claim about why courts and the Security Council face enforcement gaps, then test it against one development since IA #1 was due (Oct 25).</td></tr>
+<tr><td><span class="chip mine">IA #1 Part B (Hermann leader traits)</span></td><td>B2 steps 4–5 (individual level)</td><td>Your trait profile of Trump or Xi is individual-level evidence. Use it to ask whether leaders, not structure, explain the summits.</td></tr>
+<tr><td><span class="chip mine">Global Perspectives: Passing the Baton and U.S. Foreign Policy</span></td><td>B1 step 2 · B2 step 1</td><td>Your post already takes a position on power transition. Say whether 2026 strengthens or weakens it.</td></tr>
+<tr><td><span class="chip mine">Twenty-First Century Warfare: Emerging trends</span></td><td>A3 steps 1–2 · B1 step 2</td><td>Reuse your definition of modern warfare in A3 step 1 ("Define your terms").</td></tr>
+<tr><td><span class="chip mine">Surveillance Capitalism reading</span></td><td>A3 steps 3–4</td><td>Connect data collection to the attacker's advantage: who holds the data, and who can use AI on it?</td></tr>
+<tr><td><span class="chip mine">Democracy forums (Decline in Democracy, Oct 30; Future of Democracy, Nov 23)</span></td><td>B1 steps 2–3</td><td>Your post used V-Dem. Check what the 2026 edition says about the same country (B1 walkthrough).</td></tr>
+<tr><td><span class="chip mine">Textbook: the IR theories chapter</span></td><td>Every theory step</td><td>Reread the theory summaries before you outline. The Framework tab shows how to use them as rival explanations.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>How your work connects: journal, forums, IA #2 and the final report</h2>
+<p>Your News Journal, the News Analysis forums, IA #2 and the Final News Analysis and Report are not four separate jobs. Each one feeds the next. Use this table to plan once and use the work twice. The <a href="news/">Final News Analysis and Report Student Guide</a> covers the report in full.</p>
+<div class="table-scroll">
+<table>
+<caption>Table 3. How each piece of coursework feeds IA #2 and the final report.</caption>
+<thead><tr><th style="width:26%">Your work</th><th style="width:37%">Feeds IA #2</th><th>Feeds the final report (due Tue Dec 8)</th></tr></thead>
+<tbody>
+<tr><td><span class="chip mine">News Journal entries</span><br><span style="color:var(--muted);">weekly, all quarter</span></td><td>A dated source and a fact for the current-events step of any prompt. Search your entries for your topic first.</td><td>Source material for the report. Check the report guidelines in Canvas for how entries are used.</td></tr>
+<tr><td><span class="chip mine">News Analysis forums</span><br><span style="color:var(--muted);">forum 3 due Nov 13</span></td><td>Posts that apply theories feed every theory step. Forum 3 feeds the prompt that matches your topic.</td><td>Your posts show which topics you already analyze well. Start from the strongest.</td></tr>
+<tr><td><span class="chip mine">IA #2 essays</span><br><span style="color:var(--muted);">due Mon Dec 7</span></td><td>Your two essays.</td><td>Evidence and theory you build for an essay can also serve the report, if the topic fits the report guidelines in Canvas. Say so when you reuse it.</td></tr>
+<tr><td><span class="chip mine">Final News Analysis and Report</span><br><span style="color:var(--muted);">due Tue Dec 8</span></td><td>Comes a day after IA #2. Plan your IA #2 questions and your report topics together, so one stretch of research can serve both.</td><td>Read the report guidelines in Canvas before you pick your IA #2 questions.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card navy">
+<div class="hd">Reusing your own work</div>
+<p style="margin:0;">Reuse your sources and your ideas freely. If you reuse your own sentences from another assignment, say so in the text (for example, "in my News Journal entry for October 12, I argued...") and add something new: a newer source, a later date, or a different theory. Copying paragraphs forward without new analysis is not integration. AI use is logged for each assignment where you used it (AI &amp; Integrity tab).</p>
+</div>
+
+<div class="card navy">
+<div class="hd">The outline is not a separate task</div>
+<p style="margin:0;">Your Thu Dec 3 outline is your two essays' section headings (one per numbered step) with whatever you have so far under each: a claim, a source with a page or timestamp, a note from your own earlier work. Pasting your own News Journal entries and forum posts under the right headings is outline work.</p>
+</div>
+
+<div class="card navy">
+<div class="hd">How to set up your document</div>
+<ol style="margin:0;">
+<li><strong>Write in your own copy of the IA #2 Google Doc.</strong> Don't start a separate essay file. The copy keeps the AI declaration at the top and the workflow reflection near the end, and both are part of the assignment.</li>
+<li><strong>Answer every numbered step</strong> of your two questions, in developed paragraphs. A short answer still earns points; a skipped step earns none.</li>
+<li><strong>Three pages per essay is a floor, not a target.</strong> Write what the steps need.</li>
+<li><strong>Add a Works Cited</strong> right after your essays and before the workflow reflection. See the Sources &amp; Citations tab.</li>
+</ol>
+</div>
+
+<h2>Still to come before the outline</h2>
+<p>One item in Canvas is due before the outline. The date is a <strong>deadline, not a start date</strong>.</p>
+<div class="table-scroll">
+<table>
+<caption>Table 4. What is still due before the outline, and which IA #2 steps it feeds.</caption>
+<thead><tr><th style="width:34%">Assignment</th><th>Feeds</th></tr></thead>
+<tbody>
+<tr><td><strong>Why Israel is in deep trouble: John Mearsheimer with Tom Switzer</strong><br><span style="color:var(--muted);">due Mon Nov 30</span></td><td><strong>A1 step 5</strong> (applying IR perspectives). If you chose another question, you can skip it for IA #2.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Where are you? Pick your pathway</h2>
+<div class="pathway-grid">
+  <div class="pathway-card behind">
+    <h3>Behind: recovery</h3>
+    <p style="margin:.2em 0 .5em;color:var(--muted);">You haven't opened IA #2 yet.</p>
+    <ol>
+      <li>Make your copy of IA #2. Choose your two questions today.</li>
+      <li>Paste each prompt's step titles into your copy as headings.</li>
+      <li>Under each heading, paste one source link from the prompt's required list.</li>
+      <li>Write <strong>at least one paragraph in every section</strong>. A thin section scores; a blank one does not.</li>
+      <li>For missed work, use the Late Work Submission Form in Canvas.</li>
+    </ol>
+  </div>
+  <div class="pathway-card ontrack">
+    <h3>On track: strengthen</h3>
+    <p style="margin:.2em 0 .5em;color:var(--muted);">Questions chosen; outline not started.</p>
+    <ol>
+      <li>Write your one-sentence claim for each essay first.</li>
+      <li>In the theory step, set two theories against the same piece of evidence (Framework tab).</li>
+      <li>Give a page, paragraph or timestamp for every source you use.</li>
+      <li>Put a date on every current-events fact, and stop at Nov 20, 2026.</li>
+    </ol>
+  </div>
+  <div class="pathway-card ahead">
+    <h3>Ahead: deepen</h3>
+    <p style="margin:.2em 0 .5em;color:var(--muted);">Outline drafted; want an A.</p>
+    <ol>
+      <li>Name one piece of evidence that would <strong>prove your claim wrong</strong>, and check whether it exists.</li>
+      <li>Say which level of analysis each theory works at, and what that level misses.</li>
+      <li>Compare two official accounts of the same event (B2 does this; A1–A3 can too).</li>
+      <li>Use a non-Western source for your affected perspective, and say whose view it represents.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>The one idea that changes your grade</h2>
+<p>Every prompt has a theory step. The weakest essays use theories as <strong>labels</strong>. The strongest use them as <strong>rival explanations</strong>: each theory predicts something different about the same evidence, and you check which prediction fits.</p>
+<div class="weak"><span class="lbl">Labels: lower score</span>Mearsheimer is a realist, so he thinks the U.S. and China cannot cooperate. Rudd is more optimistic. The September summit created an AI channel, which shows some cooperation is possible.</div>
+<div class="strong"><span class="lbl">Rival explanations: higher score</span>The September 2026 summit created a channel for AI-related incidents. If Rudd's managed strategic competition is right, a guardrail like this should be used and widened into shared rules. If Mearsheimer is right, it should stay a hotline, with neither side agreeing to limit its own AI development. So the evidence to check is what the two governments said about AI at the next meeting, in Shenzhen on November 19. The readouts show ___, which favors ___. What would change my judgment: ___.</div>
+<p>Notice what the second version does. It states two predictions, names the evidence that would separate them, and checks it. That is the move the Framework tab teaches.</p>
+</section>
+
+<!-- ══════════ TAB 2: PROMPT WALKTHROUGH ══════════ -->
+<section class="tab-panel" id="panel-walk" role="tabpanel" aria-labelledby="tab-walk" tabindex="0">
+<div class="lede">Open IA #2 beside this tab. Each panel follows one prompt's own steps. It tells you what each step asks, where the evidence is, what to watch out for, and how long it should take. It also gives you a sentence to start from.</div>
+
+<p class="key-line"><strong>Jump to your prompt:</strong></p>
+<ul class="jump">
+  <li><a href="#p-a1">A1 Gaza and IHL</a></li>
+  <li><a href="#p-a2">A2 Climate</a></li>
+  <li><a href="#p-a3">A3 AI and cyber</a></li>
+  <li><a href="#p-b1">B1 Marco Polo's World</a></li>
+  <li><a href="#p-b2">B2 China</a></li>
+</ul>
+<p class="key-line">Tags: <span class="chip mine">Your work</span> = something you already did. <span class="chip src">Required source</span> = listed in the prompt. <span class="chip opt">Optional</span> = useful, not required. <strong>Sentence starters:</strong> fill the blanks, then rewrite in your own voice. They are a way in, not a template to submit.</p>
+
+<div class="card navy">
+<div class="hd">Same structure for every essay</div>
+<ol style="margin:0;">
+<li><strong>Introduction (one paragraph):</strong> your claim, the answer to the prompt's question.</li>
+<li><strong>One section per numbered step</strong>, with the step's title as the heading. Developed paragraphs, not bullets. Tie each section back to your claim.</li>
+<li><strong>Conclusion:</strong> your judgment, and the evidence that would change it.</li>
+</ol>
+<p style="margin:10px 0 0;"><strong>Evidence cutoff for every option: November 20, 2026.</strong> Events after that date earn no extra credit. </p>
+</div>
+
+<!-- A1 -->
+<div class="sec" id="p-a1"><h2 class="sec-hd"><span class="num">A1</span>Gaza and international humanitarian law, three years on</h2><div class="sec-body">
+<p><strong>Note:</strong> the prompt says it is "divided into three parts," but it lists <strong>five</strong> steps. Write five sections, one per step. </p>
+<p><strong>Builds on:</strong> Ch 7 (Oct 26); Ch 9 (Nov 9); Ch 10 (Nov 11); News Analysis forum 3 (Nov 13), if your post covered human rights or international law; the Mearsheimer–Switzer assignment (Nov 30). <span class="chip mine">IA #1 Option 1, if you did it</span></p>
+<p><strong>A claim to organize around.</strong> The prompt has no single core question. Step 3's question gives your essay a spine: why have the ICJ orders and ICC warrants had limited effect, and what would improve compliance? Your introduction answers it; steps 1–2 set up the law; steps 4–5 test and extend your answer.</p>
+
+<div class="table-scroll">
+<table>
+<caption>Table A1. Steps, evidence and rough time. Total: about 7–9 hours.</caption>
+<thead><tr><th style="width:26%">Section (use as heading)</th><th style="width:44%">What it asks, and where to look</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Specific instances of IHL violations</strong></td><td>Instances where Israel and Hamas may have violated IHL since Oct 7, 2023. Apply the legal tests (below) to one or two incidents per party. <span class="chip src">HRW (2023)</span><span class="chip src">CFR</span></td><td>1.5 h</td></tr>
+<tr><td><strong>2. Legal obligations and accountability</strong></td><td>Both parties' obligations; the ICJ's South Africa v. Israel orders; the ICC warrants for Netanyahu and Gallant; what "provisional measures" means. <span class="chip src">Lawfare analysis</span><span class="chip src">CFR: Three questions</span></td><td>1.5 h</td></tr>
+<tr><td><strong>3. Explain the enforcement gap</strong></td><td>Why orders and warrants have had limited effect. Use at least one state's response. Assess the ceasefire: has it improved compliance?</td><td>1.5 h</td></tr>
+<tr><td><strong>4. Strategies for improving compliance</strong></td><td>Strategies for both parties, plus one measure a named actor could take (Security Council, a Rome Statute member, the ICRC).</td><td>1 h</td></tr>
+<tr><td><strong>5. Applying IR perspectives</strong></td><td>How offensive and defensive realists, a liberal and a constructivist would explain the gap. Then integrate them. <span class="chip src">Mearsheimer–Switzer video</span><span class="chip src">The Conversation</span></td><td>1.5 h</td></tr>
+<tr><td>Intro, conclusion, revision</td><td>Write the introduction last.</td><td>1–2 h</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Primary document</strong> (optional, official, free): <a class="chip opt" href="https://www.icj-cij.org/case/192">ICJ case page: South Africa v. Israel</a></p>
+<p><strong>Your work:</strong> <span class="chip mine">IA #1 Option 1, if you did it</span><span class="chip mine">News Journal entries on Gaza</span><span class="chip mine">Textbook chapters on international law and human rights</span></p>
+
+<h3>The legal tests for step 1</h3>
+<ul>
+<li><strong>Distinction:</strong> attacks may target only combatants and military objectives, never civilians.</li>
+<li><strong>Proportionality</strong> (ICRC customary rule 14): an attack is unlawful if the expected civilian harm would be excessive compared with the concrete and direct military advantage expected. The test asks what the attacker expected at the time, not only what happened. That is why the evidence is hard to settle, and why you should say what your source knows about the attacker's information.</li>
+<li><strong>Precautions:</strong> parties must take feasible steps to spare civilians, such as warnings.</li>
+<li><strong>Hostage-taking</strong> is prohibited (ICRC customary rule 96).</li>
+</ul>
+
+<h3>Watch out</h3>
+<ul>
+<li><strong>Legal status matters.</strong> An ICJ provisional-measures order is not a finding of genocide. An ICC warrant is not a conviction. See the "legal status ladder" in the Sources tab, and use the right verb.</li>
+<li><strong>Where the cases stand</strong> (checked Nov 25, 2026):
+  <ul>
+  <li>The ICJ issued provisional-measures orders on Jan 26, Mar 28 and May 24, 2024. The case has not reached the merits. Israel filed its counter-memorial, with objections to jurisdiction, on Mar 12, 2026, and South Africa's reply is due Nov 22, 2027.</li>
+  <li>The ICC issued warrants on Nov 21, 2024. In April 2025 its Appeals Chamber sent Israel's jurisdiction challenge back to the Pre-Trial Chamber, and the warrants remain in force.</li>
+  </ul></li>
+<li><strong>State responses you can use for step 3</strong> (pick one and source it):
+  <ul>
+  <li>U.S. sanctions on ICC judges and prosecutors, under an executive order of February 2025.</li>
+  <li>Hungary announced its withdrawal from the ICC on Apr 3, 2025, as it hosted Netanyahu.</li>
+  <li>The China–Russia–U.S. declaration of Nov 19, 2026 says the ICC "must not abuse" its jurisdiction.</li>
+  <li>A Rome Statute member's stated position on executing the warrants.</li>
+  </ul></li>
+<li><strong>The ceasefire</strong> formally began Oct 10, 2025. Reports through November 2026 describe continued strikes and stalled implementation. For any claim about the ceasefire, give a dated source and say who is reporting.</li>
+<li><strong>Casualty and incident figures:</strong> name the source and whose figures they are (for example, the Gaza Health Ministry, the Israeli military, the UN). Parties dispute them. State the dispute rather than picking a number silently.</li>
+<li><strong>Attribute carefully in step 5.</strong> When Mearsheimer explains U.S. support for Israel, his argument (with Stephen Walt) rests mainly on U.S. domestic politics, the lobby. That is not his structural realism. Say which level of analysis he is arguing at.</li>
+<li><strong>Pacing:</strong> the Mearsheimer–Switzer video is a Canvas assignment due Monday, Nov 30, before the outline. If you chose A1, watch it first, or outline steps 1–4 first.</li>
+</ul>
+
+<div class="starter"><span class="lbl">Stuck? (step 3) Try starting with</span>"The enforcement gap is widest at ___, because ___. The ICJ's provisional measures require ___, but they are not a finding that ___. When ___ [state] responded by ___ (source, date), it showed that enforcement depends on ___. Since the October 2025 ceasefire, ___ (source, date), which suggests compliance has / has not improved because ___."</div>
+<div class="starter"><span class="lbl">Stuck? (step 5) Try starting with</span>"A realist expects ___ because courts have no army. A liberal legalist expects warrants to work by exclusion instead: ___. A constructivist expects slow change in what counts as acceptable, visible in ___. The evidence that best separates them is ___, and it favors ___."</div>
+</div></div>
+
+<!-- A2 -->
+<div class="sec" id="p-a2"><h2 class="sec-hd"><span class="num">A2</span>Climate negotiations: from Belém to Antalya</h2><div class="sec-body">
+<p><strong>Core question</strong> (the prompt's wording, typos fixed): How did climate talks and pledges for implementation at COP30 (Belém, November 2025) and COP31 (Antalya, November 9–20, 2026) set the stage for 2027?</p>
+<p><strong>Builds on:</strong> Ch 11 (Nov 16); Global Governance: Climate change COP Negotiations forum (Nov 18).</p>
+<p><strong>COP31 has ended.</strong> The prompt was written while COP31 was meeting. UNFCCC reports that it closed on <strong>Nov 22</strong>, two days after its scheduled end, and that Parties did not agree on the Presidency's overall "cover decision." <strong>For A2 only, you may use COP31 decisions adopted through the closing plenary on Nov 22.</strong> Nothing after that.</p>
+
+<div class="table-scroll">
+<table>
+<caption>Table A2. Steps, evidence and rough time. Total: about 7–9 hours.</caption>
+<thead><tr><th style="width:24%">Section</th><th style="width:48%">What it asks, and where to look</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Pick one issue</strong></td><td>Adaptation finance, national pledges (NDCs), or the transition away from fossil fuels. Choose the one your sources cover best.</td><td>0.5 h</td></tr>
+<tr><td><strong>2. Trace one decision</strong></td><td>Find one COP30 decision in the Belém Political Package and follow it to COP31. <span class="chip src">Belém Political Package</span><span class="chip src">COP31 page</span></td><td>2 h</td></tr>
+<tr><td><strong>3. Compare two actors</strong></td><td>EU and AOSIS; China and India; or the U.S. and the EU.</td><td>1.5 h</td></tr>
+<tr><td><strong>4. Apply theory</strong></td><td>How would a realist, a liberal institutionalist and a constructivist define success on your issue? Which definition fits the evidence?</td><td>1.5 h</td></tr>
+<tr><td><strong>5. Recommend and project</strong></td><td>One strategy per actor, plus a best-case and a worst-case outcome for 2036.</td><td>1 h</td></tr>
+<tr><td><strong>6. Affected perspective</strong></td><td>How each actor's history, economy or exposure to climate harm shapes its position.</td><td>0.5 h</td></tr>
+<tr><td>Intro, conclusion, revision</td><td></td><td>1–2 h</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Required sources:</strong> <a class="chip src" href="https://unfccc.int/cop30/belem-political-package">Belém Political Package (UNFCCC)</a><a class="chip src" href="https://unfccc.int/cop31">COP31 page (UNFCCC)</a><a class="chip src" href="https://unep.org/en/publications/report/emissions-gap-report-2026">UNEP Emissions Gap Report 2026</a><a class="chip src" href="https://www.wri.org/un-climate-change-conference-resource-hub">WRI resource hub (now covers COP31)</a><a class="chip src" href="https://www.chathamhouse.org/2025/10/what-can-cop30-achieve-following-us-withdrawal-and-underwhelming-climate-plans">Chatham House (2025)</a></p>
+<p><strong>The UNEP link.</strong> The assignment's UNEP entry has no link yet; use the one above. The 2026 report is subtitled The Point of Return and was released Oct 21, 2026. Its landing page gives about 2.6°C of warming this century even if pledges are fully kept. Cite the page of the report you use.</p>
+<p><strong>Your work:</strong> <span class="chip mine">Global Governance: Climate change COP Negotiations forum (Nov 18)</span><span class="chip mine">News Journal entries on climate or COP</span><span class="chip mine">Textbook chapter on transnational issues and the environment</span></p>
+
+<h3>Finding a decision to trace (step 2)</h3>
+<p>The Belém Political Package lists 16 decisions. These are good starting points; open the decision text and quote its paragraph number.</p>
+<ul>
+<li><strong>Adaptation finance:</strong> the Mutirão decision and the Global Goal on Adaptation decision.</li>
+<li><strong>NDCs:</strong> the Mutirão decision's language on implementation and new pledges.</li>
+<li><strong>Fossil-fuel transition:</strong> the UAE just transition work programme. Note that the fossil-fuel roadmaps discussed at Belém were moved outside the formal decisions; say so if you trace them.</li>
+</ul>
+
+<h3>Watch out</h3>
+<ul>
+<li><strong>U.S. status.</strong> The U.S. withdrawal from the Paris Agreement took effect Jan 27, 2026. Its withdrawal from the UNFCCC takes effect Feb 27, 2027 (UN depositary notice). So in November 2026 the U.S. was still a UNFCCC party but no longer a Paris party. That matters for which COP31 bodies it could take part in.</li>
+<li><strong>Two presidencies.</strong> Türkiye held the COP31 presidency; Australia's representative served as "President of Negotiations." If you discuss leadership, say which role you mean.</li>
+<li><strong>Read advocacy as a position.</strong> Greenpeace and the Economist's guest essay make arguments. Cite them for their reading, not as neutral background.</li>
+<li><strong>A projection to 2036 is a scenario, not a prediction:</strong> "If ___, then ___," with one signpost to watch.</li>
+</ul>
+
+<div class="starter"><span class="lbl">Stuck? (step 2) Try starting with</span>"At COP30, the ___ decision (para. ___) committed Parties to ___. At COP31, that commitment became / stalled at ___ (UNFCCC, [document], date). The gap between the two shows ___."</div>
+<div class="starter"><span class="lbl">Stuck? (step 4) Try starting with</span>"For a realist, success on ___ means ___, because states protect relative position. A liberal institutionalist measures success by ___ (rules, reporting, follow-through). A constructivist looks for a shift in ___. The COP31 evidence fits the ___ definition best, because ___."</div>
+</div></div>
+
+<!-- A3 -->
+<div class="sec" id="p-a3"><h2 class="sec-hd"><span class="num">A3</span>AI and cyber conflict: what changed, and how do we know?</h2><div class="sec-body">
+<p><strong>Core question</strong> (the prompt's wording, grammar fixed): Is artificial intelligence, including agentic AI, changing how states and their proxies conduct cyber operations, and how confident can we be?</p>
+<p><strong>Builds on:</strong> Ch 6 (Oct 21); Twenty First Century Warfare: Emerging trends (Oct 23); Ch 7 (Oct 26); Surveillance capitalism (Nov 6).</p>
+<p><strong>Two source lists.</strong> The prompt prints a second "Required Sources" list at the end, left over from an earlier version. Use the <strong>first</strong> list (CISA, Anthropic, TNSR, NYT on SolarWinds). The 2021 New Yorker, Perlroth review and C-SPAN items are optional background. </p>
+
+<div class="table-scroll">
+<table>
+<caption>Table A3. Steps, evidence and rough time. Total: about 7–9 hours.</caption>
+<thead><tr><th style="width:24%">Section</th><th style="width:48%">What it asks, and where to look</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Define your terms</strong></td><td>Espionage vs. disruption or sabotage vs. attack. Which counts as "cyberwarfare"? <span class="chip mine">Twenty-First Century Warfare: Emerging trends</span><span class="chip src">TNSR special issue</span></td><td>1 h</td></tr>
+<tr><td><strong>2. Set a baseline</strong></td><td>One pre-AI case: SolarWinds (2020) or Volt Typhoon. <span class="chip src">CISA AA24-038A</span><span class="chip src">NYT: SolarWinds (library)</span></td><td>1 h</td></tr>
+<tr><td><strong>3. Analyze one AI-assisted case</strong></td><td>Separate what the source observed, what it inferred, and what remains uncertain. <span class="chip src">Anthropic report (Nov 2025)</span></td><td>1.5 h</td></tr>
+<tr><td><strong>4. Compare</strong></td><td>What did AI change between your two cases: speed, scale, skill needed, or attribution?</td><td>1 h</td></tr>
+<tr><td><strong>5. Apply theory</strong></td><td>Offensive realist, defensive realist, liberal, constructivist. Strengths and limits of each.</td><td>1.5 h</td></tr>
+<tr><td><strong>6. Recommend</strong></td><td>One measure for a named decision-maker (U.S. National Cyber Director, NATO, a UN cyber-norms body).</td><td>0.5 h</td></tr>
+<tr><td><strong>7. Affected perspective</strong></td><td>How one exposed actor (a small state, Ukraine, a critical-infrastructure operator) sees the threat.</td><td>0.5 h</td></tr>
+<tr><td>Intro, conclusion, revision</td><td></td><td>1 h</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Links:</strong> <a class="chip src" href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a">CISA advisory AA24-038A (Volt Typhoon, Feb 7, 2024)</a><a class="chip src" href="https://www.anthropic.com/news/disrupting-AI-espionage">Anthropic: Disrupting the first reported AI-orchestrated cyber espionage campaign (Nov 13, 2025)</a><a class="chip src" href="https://tnsr.org/category/special-issue-cyber-competition/">TNSR: Cyber Competition</a><a class="chip src" href="https://www.nytimes.com/2021/03/07/us/politics/microsoft-solarwinds-hack-russia-china.html">NYT: SolarWinds (2021)</a></p>
+
+<h3>Observed, inferred, uncertain (step 3)</h3>
+<div class="table-scroll">
+<table>
+<caption>Table A3b. A sorting frame for the AI-assisted case. Fill it from the report itself, with paragraph locators.</caption>
+<thead><tr><th style="width:22%">Category</th><th style="width:40%">Ask</th><th>Example of the kind of claim</th></tr></thead>
+<tbody>
+<tr><td><strong>Observed</strong></td><td>What did the company see in its own systems?</td><td>Activity it logged, accounts it banned</td></tr>
+<tr><td><strong>Inferred</strong></td><td>What did it conclude from that?</td><td>Who was behind it; how much of the work the AI did</td></tr>
+<tr><td><strong>Uncertain</strong></td><td>What can't the report show?</td><td>Whether any government has confirmed the attribution; how many attempts succeeded</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Watch out</h3>
+<ul>
+<li><strong>Weigh the vendor's stake.</strong> Anthropic is an AI company reporting on misuse of its own product. It assesses "with high confidence" that a Chinese state-sponsored group ran the campaign. That is the company's assessment, not a government attribution. A company has reasons both to publicize what it caught and to frame how its tool was misused. Say so, then weigh it. Check whether any government or independent researcher has confirmed it.</li>
+<li><strong>Attribution is the hard part</strong> in every cyber case. Compare how CISA (a government agency, with partner agencies) attributes Volt Typhoon with how the company attributes its case.</li>
+<li><strong>The NYT is paywalled.</strong> Use the SPSCC library databases (Sources tab).</li>
+</ul>
+<div class="starter"><span class="lbl">Stuck? (step 4) Try starting with</span>"Compared with ___ (baseline), the AI-assisted case changed ___ most clearly, because ___ (source, para. ___). It changed ___ less than headlines suggest, because ___. My confidence is [high / medium / low] because the key claim rests on ___."</div>
+</div></div>
+
+<!-- B1 -->
+<div class="sec" id="p-b1"><h2 class="sec-hd"><span class="num">B1</span>Testing "the Return of Marco Polo's World"</h2><div class="sec-body">
+<p><strong>Builds on:</strong> Global Perspectives: Passing the Baton and U.S. Foreign Policy (Oct 14); Twenty First Century Warfare (Oct 23); the public opinion and political polarization forum (Oct 28); the Decline in Democracy and UNGA voting on Ukraine forum (Oct 30); The Future of Democracy forum (Nov 23).</p>
+<p><strong>This is your instructor's argument, and you may disagree.</strong> The prompt asks where you agree and where you diverge. You are graded on evidence and reasoning, not on agreement.</p>
+<p><strong>A claim to organize around</strong> (the prompt has no single core question): Does "the Return of Marco Polo's World" describe 2026 better than a rival description (for example, a U.S.-led order under strain but intact, or a new two-bloc rivalry)?</p>
+
+<div class="table-scroll">
+<table>
+<caption>Table B1. Steps, evidence and rough time. Total: about 7–9 hours.</caption>
+<thead><tr><th style="width:26%">Section</th><th style="width:48%">What it asks, and where to look</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Critical analysis of the presentation</strong></td><td>Watch the talk. Where do you agree, and where do you diverge? Cite timestamps. <a class="chip src" href="https://youtu.be/hHbfxkkno10">Hoon 2022, OWAC talk</a></td><td>2 h</td></tr>
+<tr><td><strong>2. Reflection on current events</strong></td><td>Test your claim against <strong>two</strong> developments through Nov 20, 2026, and name <strong>one</strong> piece of evidence that complicates your conclusion.</td><td>2 h</td></tr>
+<tr><td><strong>3. Developing themes with current insights</strong></td><td>What does the title mean? Use IR theories and recent events to explain the roles of major powers and the emerging order.</td><td>1.5 h</td></tr>
+<tr><td><strong>4. Affected perspective</strong></td><td>How one middle or smaller power (India, Türkiye, a Gulf state, an ASEAN member) sees the shifting order.</td><td>0.5 h</td></tr>
+<tr><td>Intro, conclusion, revision</td><td></td><td>1–2 h</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Which V-Dem report</h3>
+<div class="card navy">
+<div class="hd">Use the 2026 edition</div>
+<p style="margin:0 0 9px;">The prompt cites "V-Dem's 2026 findings" but lists the 2024 and 2025 reports. Use <strong><a href="https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf">Democracy Report 2026: Unraveling the Democratic Era?</a></strong> (V-Dem Institute, March 2026). Its data run through <strong>2025</strong>. Its U.S. section begins on printed page 33. </p>
+<p style="margin:0;">The "20th to 51st" figure in the prompt comes from V-Dem's March 2026 release. On the Liberal Democracy Index the U.S. fell from 20th to 51st of 179 countries between 2024 and 2025. Cite V-Dem's report with a page number, not a news story. Your democracy forum may have used the 2025 edition; a change between editions is evidence of a trend.</p>
+</div>
+
+<h3>Watch out</h3>
+<ul>
+<li><strong>The Iran war needs a source.</strong> The prompt mentions "a U.S.–Israel war with Iran" and the Strait of Hormuz. If you use it, cite dated wire reporting for what happened. AP and NPR report that U.S. and Israeli strikes on Iran began Feb 28, 2026, and that fighting over the Strait resumed in July. The legality, aims and outcomes are contested. Say whose claim each is.</li>
+<li><strong>The 2026 National Defense Strategy:</strong> use the CSIS pages the prompt names (pp. 4–5, 8–9, 13) and quote CSIS's reading as CSIS's.</li>
+<li><strong>Timing.</strong> The Future of Democracy forum was due Nov 23, after the Nov 20 evidence cutoff. Use your post for ideas and the V-Dem reading. Don't rely on events after Nov 20.</li>
+<li><strong>Affected perspective:</strong> use the country's own voice where you can (its foreign ministry, a national outlet), and say whose view it represents. A non-Western outlet from your News Journal is ideal.</li>
+</ul>
+<div class="starter"><span class="lbl">Stuck? (step 2) Try starting with</span>"If the order is fragmenting as the talk argues (timestamp ___), we would expect ___. Two developments fit: ___ (source, date) and ___ (source, date). But ___ complicates this, because ___. On balance, the evidence supports [the talk / a rival view], because ___."</div>
+</div></div>
+
+<!-- B2 -->
+<div class="sec" id="p-b2"><h2 class="sec-hd"><span class="num">B2</span>China: from Busan to Washington</h2><div class="sec-body">
+<p><strong>Core question:</strong> Which of Rudd's ten futures best describes U.S.–China relations as of November 20, 2026, and would Mearsheimer agree? Your conclusion answers it and names one piece of evidence that would change your judgment.</p>
+<p><strong>Builds on:</strong> Ch 3 (Oct 2); Global Perspectives: Passing the Baton and U.S. Foreign Policy (Oct 14); Ch 6 (Oct 21); Ch 8 (Nov 4); News Analysis forum 3 (Nov 13), if your post covered political economy. <span class="chip mine">IA #1 Part B: Hermann traits for Trump and Xi</span> is individual-level evidence for steps 4–5.</p>
+
+<div class="table-scroll">
+<table>
+<caption>Table B2. Steps, evidence and rough time. Total: about 7–9 hours.</caption>
+<thead><tr><th style="width:24%">Section</th><th style="width:50%">What it asks, and where to look</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Rudd's framework</strong></td><td>Explain managed strategic competition; choose the two futures most likely today. <span class="chip src">Rudd, Ten Alternative Futures</span></td><td>1 h</td></tr>
+<tr><td><strong>2. The case: where we are now</strong></td><td>(a) How the U.S. description of China changed from 2022 to 2026, and the deterrence-vs-trade tension CSIS identifies. Cite the CSIS table or page you rely on. (b) Compare the two official accounts of the September 2026 summit. <span class="chip src">CSIS</span><span class="chip src">White House fact sheet</span><span class="chip src">China MFA deliverables</span></td><td>2 h</td></tr>
+<tr><td><strong>3. Back to Rudd</strong></td><td>Which of your two futures does the case support? What fits, and what doesn't?</td><td>0.5 h</td></tr>
+<tr><td><strong>4. Mearsheimer's challenge</strong></td><td>Watch at least 2:01–3:50, 17:37–19:34 and 41:49–44:10. Separate his evidence from his opinions, and fact-check one claim against another source. <span class="chip src">Mearsheimer lecture (Sept 2026)</span></td><td>1.5 h</td></tr>
+<tr><td><strong>5. Which kind of theory?</strong></td><td>Is Rudd a defensive realist, a liberal institutionalist, or both? Mearsheimer predicts deterioration (52:37–53:36). Name one development that would show who is right.</td><td>1 h</td></tr>
+<tr><td><strong>6. Who is affected, and what should be done?</strong></td><td>How one ally or partner (Japan, South Korea, the Philippines, Taiwan) reads your case; one recommended step.</td><td>0.5 h</td></tr>
+<tr><td>Intro, conclusion, revision</td><td></td><td>1–2 h</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Required links:</strong> <a class="chip src" href="https://www.cirsd.org/en/horizons/horizons-winter-2023--issue-no22/ten-alternative-futures--for-us-china-relations">Rudd, Ten Alternative Futures</a><a class="chip src" href="https://www.csis.org/analysis/2026-national-defense-strategy-numbers-radical-changes-moderate-changes-and-some">CSIS, 2026 NDS by the Numbers</a><a class="chip src" href="https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/">White House fact sheet (Sept 2026)</a><a class="chip src" href="https://www.fmprc.gov.cn/mfa_eng/xw/zyxw/202609/t20260926_12031663.html">China MFA, Eight Deliverables (Sept 2026)</a><a class="chip src" href="https://www.youtube.com/watch?v=SfahCQYDSCI">Mearsheimer lecture (Sept 2026)</a></p>
+
+<h3>The Shenzhen signpost has happened</h3>
+<p>Step 5 names the APEC meeting in Shenzhen (Nov 18–19) as a development that could show who is right. It is inside your cutoff, so you may use it. Trump and Xi met on Nov 19. The same day, the three leaders of China, Russia and the U.S. issued a joint "Declaration toward Peace." Two official texts to start from (optional):</p>
+<p><a class="chip opt" href="https://www.mfa.gov.cn/eng./xw/zyxw/202611/t20261119_12063139.html">China MFA: Xi meets Trump (Nov 19, 2026)</a><a class="chip opt" href="https://www.mfa.gov.cn/mfa_eng./xw/zyxw/202611/t20261119_12063224.html">China MFA: China–Russia–U.S. Declaration toward Peace (Nov 19, 2026)</a></p>
+<p>Both links are Chinese government texts. To compare accounts, as step 2(b) does for September, look for the White House's own statement on Shenzhen and note what each side mentions that the other leaves out. The G20 in Miami (Dec 14–15) is after the cutoff.</p>
+
+<h3>Watch out</h3>
+<ul>
+<li><strong>Rudd's web page</strong> is missing two scenario headings (futures 2 and 9). The text of all ten is there; count carefully.</li>
+<li><strong>Mearsheimer in step 4:</strong> the prompt asks you to fact-check one of his claims. Do the check yourself, against a dated source. Speakers misstate dates in long lectures; that is part of what you are testing.</li>
+<li><strong>If an example doesn't fit, say so.</strong> Step 2(b) offers Taiwan as an issue that appears in only one September account. Check both linked documents yourself. If Taiwan appears in neither, that is a finding worth one sentence. Then pick another issue for the "only one account" comparison.</li>
+<li><strong>Two readouts, two audiences.</strong> Each government writes its readout for its own public. A topic that appears in only one account (step 2b) is evidence about that government's priorities, not proof of what was said in the room.</li>
+</ul>
+<div class="starter"><span class="lbl">Stuck? (step 5) Try starting with</span>"Mearsheimer, an offensive realist, expects ___ because ___. Rudd's managed competition looks [defensive realist / liberal institutionalist] because ___. The two make different predictions about ___. At Shenzhen on Nov 19, ___ (source), which fits ___ better. The Jan 10, 2027 truce deadline is the next test."</div>
+</div></div>
+</section>
+
+<!-- ══════════ TAB 3: FRAMEWORK ══════════ -->
+<section class="tab-panel" id="panel-frame" role="tabpanel" aria-labelledby="tab-frame" tabindex="0">
+<div class="lede">Every IA #2 prompt has a theory step. Treat the theories as rivals: each predicts something different about the same evidence. Your job is to say which prediction the evidence supports, and what would change your mind.</div>
+
+<h2>The theories as rival explanations</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 1. What each theory predicts, and what evidence would support or embarrass it. Use the rows your prompt names.</caption>
+<thead><tr><th style="width:19%">Theory</th><th style="width:27%">Core claim</th><th style="width:27%">Expect to see</th><th>Evidence that would embarrass it</th></tr></thead>
+<tbody>
+<tr><td><strong>Offensive realism</strong><br><span style="color:var(--muted);">Mearsheimer</span></td><td>Great powers seek as much power as they can get, because no one can guarantee their security.</td><td>Rivals make only limited deals; law and courts bend to power; rising powers are contained.</td><td>Rivals accept binding limits on capabilities that matter (AI, nuclear, Taiwan).</td></tr>
+<tr><td><strong>Defensive realism</strong><br><span style="color:var(--muted);">Waltz, Walt</span></td><td>States seek enough power to be secure; overexpansion provokes balancing.</td><td>Restraint, balancing against threats, and guardrails that reduce the risk of accidental war.</td><td>States expand even when it clearly provokes balancing and costs them security.</td></tr>
+<tr><td><strong>Liberal institutionalism</strong><br><span style="color:var(--muted);">Keohane</span></td><td>Institutions lower the costs of cooperation by providing information, rules and repeated play.</td><td>Reporting systems, follow-up meetings and rules that persist after a crisis.</td><td>Institutions that exist on paper but change no state's behavior.</td></tr>
+<tr><td><strong>Liberal legalism and "outcasting"</strong><br><span style="color:var(--muted);">Hathaway &amp; Shapiro</span></td><td>International law is enforced less by force than by excluding violators from the benefits of cooperation.</td><td>Travel limits, lost access, membership costs; states having to leave a treaty to escape it.</td><td>Violators keep every benefit of membership with no cost at all.</td></tr>
+<tr><td><strong>Constructivism</strong><br><span style="color:var(--muted);">Finnemore &amp; Sikkink</span></td><td>Norms and identities shape what states think is acceptable; norms spread in a "life cycle" (emergence, cascade, internalization).</td><td>States justify their actions in the norm's language even when they break it; norms spread through advocates and leaders.</td><td>States drop the norm's language entirely and pay no reputational cost.</td></tr>
+<tr><td><strong>Marxist and World-Systems</strong><br><span style="color:var(--muted);">older textbooks: "Radical"</span></td><td>The global economy's structure (core, semi-periphery, periphery) shapes who gains and who pays.</td><td>Rules that protect core economies; costs pushed onto poorer states (climate finance, debt).</td><td>Rules that consistently move resources toward the periphery.</td></tr>
+<tr><td><strong>Feminist, postcolonial, TWAIL and non-Western perspectives</strong></td><td>Who is counted, whose voice shapes the rules, and whose history the "order" leaves out.</td><td>Affected groups absent from the table; the same rule applied unevenly to different states.</td><td>Affected groups shaping outcomes on equal terms.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Diagnostic:</strong> if your theory paragraph could be pasted into any of the five prompts, it isn't applied yet. Name your case, your actors and your evidence.</p>
+
+<h2>Worked example: one event, three readings</h2>
+<p>A1 asks why ICC warrants have had limited effect. Here is one event read as a label and then as a test.</p>
+<div class="weak"><span class="lbl">Label: one theory, no test</span>In April 2025 Hungary hosted Netanyahu and did not arrest him. This proves realism is right: international law has no power.<br><span style="display:block;margin-top:7px;">One event, one theory, no rival, and nothing that could have proved it wrong.</span></div>
+<div class="strong"><span class="lbl">Test: rival explanations against the same evidence</span>
+<p style="margin:0 0 8px;">On Apr 3, 2025, Hungary, a Rome Statute member, hosted Netanyahu without arresting him. On the same day, it announced it would withdraw from the ICC.</p>
+<p style="margin:0 0 8px;">A <strong>realist</strong> reads the visit itself: an aligned government ignored a court that has no police. An <strong>outcasting</strong> reading looks at the withdrawal. To host him, Hungary had to start leaving the treaty, so the warrant imposed a cost even where it failed. A <strong>constructivist</strong> notices that Hungary still explained its choice, in legal and political language, rather than simply ignoring the court.</p>
+<p style="margin:0;"><strong>The test that decides:</strong> if outcasting is right, the accused's travel should narrow to states outside the ICC, or to states willing to pay a price. If realism is right, travel should depend only on political alignment, at no cost. You can check this: list the trips since November 2024, with sources, and see which pattern fits.</p></div>
+
+<div class="card navy">
+<div class="hd">What made the second version work</div>
+<ol style="margin:0;">
+<li><strong>Stated the facts with a date</strong> before interpreting them.</li>
+<li><strong>Gave each theory its own prediction</strong> about the same event.</li>
+<li><strong>Named a test that could fail.</strong> If the travel pattern doesn't fit, the outcasting reading loses. That's what makes it evidence rather than illustration.</li>
+<li><strong>Reached for a series</strong> (all the trips), not one event.</li>
+</ol>
+<p style="margin:10px 0 0;">Use the same four moves in A2 (what counts as success), A3 (what AI changed), B1 (fragmentation or resilience) and B2 (Rudd or Mearsheimer).</p>
+</div>
+
+<h2>Levels of analysis</h2>
+<p>The prompts use three levels. The syllabus uses four. They line up like this:</p>
+<div class="table-scroll">
+<table>
+<caption>Table 2. Assignment levels and syllabus levels, with an IA #2 example of each.</caption>
+<thead><tr><th style="width:22%">Assignment level</th><th style="width:24%">Syllabus level</th><th>IA #2 example</th></tr></thead>
+<tbody>
+<tr><td><strong>Individual</strong></td><td>Individual</td><td>B2: leaders' traits (your IA #1 Hermann profile); A1: individual criminal responsibility at the ICC</td></tr>
+<tr><td><strong>Domestic / state</strong></td><td>Sub-national (state and society)</td><td>A1: U.S. domestic politics in Mearsheimer and Walt's argument; A2: a government's energy economy</td></tr>
+<tr><td><strong>Systemic</strong></td><td>International and global</td><td>B2: the U.S.–China balance of power; A2: climate harm that crosses every border</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>What the merge hides.</strong> "Systemic" combines two different things: the balance of power between states (international) and forces that act on everyone, such as global norms, climate or the internet (global). If your argument depends on one of them, say which.</p>
+
+<h2>Power tools the prompts ask about</h2>
+<ul>
+<li><strong>Hard power:</strong> force and coercion. Strikes, blockades, sanctions on officials (A1, B1).</li>
+<li><strong>Soft power:</strong> attraction and legitimacy. Who other states want to follow; whose rules look fair (A2, B1).</li>
+<li><strong>Sanctions and aid:</strong> economic tools. Who pays the cost, and does the target change course? (A1, A2.)</li>
+<li><strong>Law and norms:</strong> rules and expectations. Do they change behavior, or only the language used to justify it? (A1, A3.)</li>
+</ul>
+
+<h2>Three warnings</h2>
+<h3>1. A theorist is not always using their theory</h3>
+<p>Mearsheimer and Walt explain U.S. support for Israel mainly through domestic politics, not structural realism. Rudd is a former prime minister and diplomat as well as a scholar. When an author argues outside their usual theory, say so.</p>
+<h3>2. A forecast is not a fact</h3>
+<p>A2's 2036 projection and B2's "who is right" step are scenarios: "If ___, then ___," with a signpost. Write them as conditional, and give your confidence (high, medium, low).</p>
+<h3>3. A causal claim needs five parts</h3>
+<p>Claim, then the mechanism (how it works), then what you'd observe if it were true, then a rival explanation, then what would prove it wrong. Most essays stop after the first.</p>
+</section>
+
+<!-- ══════════ TAB 4: SOURCES ══════════ -->
+<section class="tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
+<div class="lede">IA #2 uses court rulings, government documents, data reports, scholars' arguments and the news. Each kind of source can carry a different kind of claim. Cite in MLA 9, always with a locator (page, paragraph or timestamp), and stop at the Nov 20, 2026 cutoff.</div>
+
+<h2>Source tiers: which evidence carries which claim</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 1. Six kinds of source in IA #2, and what each can and cannot show.</caption>
+<thead><tr><th style="width:8%">Tier</th><th style="width:30%">What</th><th>Use it for, and its limits</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td><strong>Court and tribunal decisions:</strong> ICJ orders, judgments and advisory opinions; ICC warrants and decisions</td><td>What a court decided, at what stage. Quote the paragraph. A court's stage limits what you can claim (see the ladder below).</td></tr>
+<tr><td><strong>2</strong></td><td><strong>Official documents:</strong> treaties, UNFCCC decisions, the National Defense Strategy, White House fact sheets, China MFA readouts, CISA advisories</td><td>What a government or body said or decided. Not proof that what it says is true. Two governments' accounts of one meeting differ, so compare them (B2).</td></tr>
+<tr><td><strong>3</strong></td><td><strong>Data and research reports:</strong> UNEP Emissions Gap Report, V-Dem, CSIS analysis</td><td>Measurements made with a stated method. Cite the edition and page, and know the data year (V-Dem 2026 measures 2025).</td></tr>
+<tr><td><strong>4</strong></td><td><strong>Scholar and lecture claims:</strong> Rudd, Mearsheimer, Hoon 2022, TNSR articles</td><td>Arguments. Separate a speaker's evidence from their opinion. Check factual claims against tiers 1–3 or 5. Cite timestamps for video.</td></tr>
+<tr><td><strong>5</strong></td><td><strong>News reporting:</strong> AP, Reuters, NPR, NYT, and non-Western outlets from your News Journal</td><td>What happened, when. Give the date and outlet, and compare two outlets on contested events.</td></tr>
+<tr><td><strong>6</strong></td><td><strong>Sources with a stake:</strong> advocacy groups (HRW, Greenpeace), a party's own claims about a conflict, company reports (Anthropic)</td><td>A position. Name the stake, cite them for their reading, and check any figure against another tier.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>The legal status ladder</h2>
+<div class="card navy">
+<div class="hd">Use the verb the court actually used</div>
+<ul style="margin:0;">
+<li><strong>ICJ provisional measures</strong> are temporary orders made before the merits. The Court decides whether rights are plausible and whether there is urgency. Write "the ICJ ordered Israel to ___," not "the ICJ found genocide."</li>
+<li><strong>An ICC arrest warrant</strong> means judges found "reasonable grounds to believe" a person committed crimes. It is not a trial or a conviction. Write "the ICC issued a warrant alleging ___."</li>
+<li><strong>An ICJ advisory opinion</strong> answers a legal question put by a UN body. It carries legal weight but is not a judgment against a state in a contested case.</li>
+<li><strong>Reports by UN commissions, rapporteurs and NGOs</strong> are findings by those bodies, not court rulings. Name the body.</li>
+<li><strong>A government's legal claim</strong> ("this is self-defense," "the court lacks jurisdiction") is that government's position. Report it as such, alongside the other side's.</li>
+</ul>
+</div>
+
+<h2>Contested conflicts: balance arguments, not facts</h2>
+<p>A1 and parts of B1 deal with conflicts where the parties and courts dispute the facts or the law.</p>
+<ul>
+<li><strong>State settled facts plainly</strong>, with dates: when a court ruled, what it ordered, when a ceasefire began.</li>
+<li><strong>Attribute disputed claims</strong>: "according to ___," "___ disputes this."</li>
+<li><strong>Give the strongest argument each side makes</strong>, with a source, before you judge.</li>
+<li><strong>Name the affected people</strong> and whose perspective each source represents.</li>
+</ul>
+
+<h2>MLA 9: the patterns you'll need</h2>
+<p>In-text: author (or organization) plus locator. Works Cited: full entry. Examples below use real IA #2 sources; brackets mean "fill in from the page you used."</p>
+<h3>Report with pages</h3>
+<p class="cite">Nord, Marina, et al. Democracy Report 2026: Unraveling the Democratic Era? V-Dem Institute, University of Gothenburg, Mar. 2026, www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf.</p>
+<p>In text: <code>(Nord et al. 33)</code></p>
+<h3>Government advisory</h3>
+<p class="cite">Cybersecurity and Infrastructure Security Agency. PRC State-Sponsored Actors Compromise and Maintain Persistent Access to U.S. Critical Infrastructure. Advisory AA24-038A, 7 Feb. 2024, www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a.</p>
+<h3>Company report (web page)</h3>
+<p class="cite">Anthropic. "Disrupting the First Reported AI-Orchestrated Cyber Espionage Campaign." Anthropic, 13 Nov. 2025, www.anthropic.com/news/disrupting-AI-espionage.</p>
+<p>No page numbers? Use paragraph numbers you count yourself: <code>(Anthropic, par. 4)</code>.</p>
+<h3>Official readout</h3>
+<p class="cite">Ministry of Foreign Affairs of the People's Republic of China. "President Xi Jinping Meets with U.S. President Donald J. Trump." 19 Nov. 2026, www.mfa.gov.cn/eng./xw/zyxw/202611/t20261119_12063139.html.</p>
+<h3>Court order</h3>
+<p class="cite">International Court of Justice. [Title of the order as it appears on the case page]. Application of the Convention on the Prevention and Punishment of the Crime of Genocide in the Gaza Strip (South Africa v. Israel), [day month year], www.icj-cij.org/case/192.</p>
+<p>In text: <code>(International Court of Justice, par. __)</code></p>
+<h3>Video lecture</h3>
+<p class="cite">[Speaker last name, first name]. "[Video title]." YouTube, uploaded by [channel], [day month year], [URL].</p>
+<p>In text, with the time range: <code>(Mearsheimer 00:17:37–00:19:34)</code></p>
+<h3>Your own course work, or a classmate's</h3>
+<p class="cite">[Last name, first name]. "[Post or entry title]." POLS&amp;203 International Relations, Canvas, South Puget Sound Community College, [day month year].</p>
+<div class="card navy">
+<div class="hd">One rule for classmates, AI and yourself</div>
+<p style="margin:0;">A forum post or journal entry can support an <strong>interpretation</strong>. It cannot support a <strong>fact</strong>. If a classmate (or an AI tool, or your own old entry) gives a date or a figure, go to the source behind it and cite that.</p>
+</div>
+
+<h2>Your Works Cited</h2>
+<ul>
+<li><strong>Where:</strong> right after your essays, before the workflow reflection.</li>
+<li><strong>What:</strong> every source you cite, both the ones linked in the assignment and any outside sources. For an outside source, add one sentence on why it is credible.</li>
+<li><strong>Style:</strong> MLA 9. Each entry needs a working link. Add an access date for anything that changes. In MLA, titles of whole works are italicized; use italics in your own document. This guide shows them in plain type.</li>
+<li><strong>In the text:</strong> author or organization plus a page, paragraph or timestamp, as in the examples above.</li>
+</ul>
+
+<h2>The evidence cutoff and sources that change</h2>
+<div class="warn">
+<p style="margin:0 0 9px;"><strong>Cutoff: Nov 20, 2026, for every option.</strong> Events after that date earn no extra credit. </p>
+<p style="margin:0 0 9px;"><strong>These may read differently when you write and when I grade:</strong> the COP31 decision pages (A2) · ceasefire reporting and ICC filings (A1) · U.S.–Iran reporting (B1) · summit readouts and the tariff truce (B2).</p>
+<p style="margin:0;">For each, note what the page said and the date you looked: <code>(UNFCCC, accessed 28 Nov. 2026)</code>. MLA 9 treats an access date as optional; for IA #2 it is strongly recommended for anything that changes, because it makes your claim checkable.</p>
+</div>
+
+<h2>Paywalls</h2>
+<p>Two routes if a link is blocked:</p>
+<ol>
+<li><strong>SPSCC library databases.</strong> Log in through the library portal to read the New York Times (A3's SolarWinds article) and other newspapers.</li>
+<li><strong>Another listed source.</strong> The assignment says: if a link is paywalled or broken, use another listed source and say so.</li>
+</ol>
+<p>The Economist essay in A2 asks for a free account. The New Yorker piece in A3 is optional.</p>
+
+<h2>Common citation mistakes</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th style="width:44%">Don't</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td>"The ICJ ruled Israel committed genocide."</td><td>"The ICJ ordered provisional measures (Jan. 26, 2024), finding some rights plausible; it has not ruled on the merits."</td></tr>
+<tr><td>"Netanyahu was convicted by the ICC."</td><td>"The ICC issued a warrant for Netanyahu on Nov. 21, 2024."</td></tr>
+<tr><td>(V-Dem) with no edition or page</td><td>(Nord et al. 33), with the 2026 report in Works Cited</td></tr>
+<tr><td>(Mearsheimer) for a video</td><td>(Mearsheimer 00:41:49–00:44:10)</td></tr>
+<tr><td>A summit "agreement" sourced to one government</td><td>"According to the White House fact sheet…" / "China's readout does not mention…"</td></tr>
+<tr><td>A figure cited to a classmate or to AI</td><td>Trace it to the underlying source and cite that</td></tr>
+<tr><td>An event from Nov 22 or later used as evidence</td><td>Stop at Nov 20, or say that the event falls after the cutoff</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ══════════ TAB 5: AI & INTEGRITY ══════════ -->
+<section class="tab-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" tabindex="0">
+<div class="lede">Everyone completes and signs the declaration box at the <strong>top of your IA #2 document</strong>, and everyone answers the short workflow reflection near the end. What else you do depends on how you used AI, or whether you did.</div>
+
+<p><strong>Policy and guide:</strong> The Plagiarism, Citation, and AI Use Policy linked in your assignment · <a href="https://sites.google.com/view/pols/home">Integrity Guide</a></p>
+<p>Using generative AI is optional. If you use none, the first path below is all you need.</p>
+
+<h2>Which path are you on?</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 1. The three declaration paths.</caption>
+<thead><tr><th style="width:30%">You checked</th><th style="width:26%">Then complete</th><th>What that means</th></tr></thead>
+<tbody>
+<tr><td><strong>I did not use generative AI</strong></td><td>Workflow reflection only</td><td>Review the Integrity Guide, answer the three reflection questions, submit.</td></tr>
+<tr><td><strong>Grammar, translation, or editing only</strong></td><td>Reflection + <strong>Section 3 Light Log</strong></td><td>You did your own reading, analysis and writing first, then used AI to clean it up. Lighter documentation.</td></tr>
+<tr><td><strong>Develop, generate, draft, or analyze</strong></td><td>Reflection + <strong>Section 4 Full Log</strong></td><td>AI contributed to your thinking, not just your writing. The log makes the process visible.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The checkbox appears twice in the document: in the declaration box at the top, and again just before the workflow reflection. Check the same box in both places.</p>
+
+<h2>The verification table is the important part</h2>
+<div class="card navy">
+<div class="hd">Every AI-surfaced fact gets traced</div>
+<p style="margin:0 0 10px;">AI tools can invent page numbers, quotations and court rulings, and they can confuse legal stages (calling a warrant a conviction, or provisional measures a verdict). They also may not know what happened after their training. That is a serious risk in IA #2, where every option uses events from 2025–2026.</p>
+<p style="margin:0;">Three columns: <strong>the claim AI produced</strong> · <strong>the source and page or timestamp where you found it</strong> · <strong>confirmed, corrected, or removed</strong>. If you can't find it, remove it. "I couldn't verify this, so I cut it" is a good entry, not a failure.</p>
+</div>
+
+<h2>The reflection questions</h2>
+<p>Question 3 asks whether your process "differ[ed] from the first and second integrated assignment." Read it as: <strong>how did your process for IA #2 differ from IA #1?</strong> </p>
+
+<h2>Quick answers</h2>
+<details><summary>Can I ask AI to "add evidence"?</summary><p>No. You must find and cite real sources yourself.</p></details>
+<details><summary>Can I translate my writing with AI?</summary><p>Yes. Disclose it and check accuracy. Use the Light Log (Section 3).</p></details>
+<details><summary>What if AI gave me a citation?</summary><p>Track down the actual source and cite that, not the AI. If the source doesn't exist, the claim goes.</p></details>
+<details><summary>Can I ask AI to explain a concept from the reading?</summary><p>Yes, but you still do the reading yourself. Disclose this use.</p></details>
+<details><summary>Can I paste the assignment question into AI?</summary><p>If you do, disclose it fully (Section 4). Your grade reflects demonstrated engagement with course materials. Doing your own reading and thinking first produces stronger work.</p></details>
+<details><summary>I used AI earlier but didn't log it.</summary><p>Fill in log entries retroactively. Honest disclosure will not be penalized.</p></details>
+<details><summary>What if I used AI for some assignments but not others?</summary><p>Complete a log entry only for assignments where you used generative AI.</p></details>
+<details><summary>What counts as "engaging with the materials"?</summary><p>Reading the text, watching the video, listening to the podcast: enough to cite specific pages, timestamps or sections and explain the content in your own words.</p></details>
+<details><summary>Can I use AI to take notes while watching a video?</summary><p>Yes. Disclose it. But you must still watch the video yourself and be able to discuss its content.</p></details>
+<details><summary>My process doesn't fit the categories.</summary><p>Describe your actual process in the open field. Over-disclosure is always better.</p></details>
+
+<h2>Format requirements</h2>
+<ul>
+<li>Two essays: one from Part A, one from Part B.</li>
+<li>Each at least 3 pages, double-spaced, 12-point Times New Roman, not counting Works Cited. Longer is fine.</li>
+<li>Introduction with your claim; one section per numbered step, with the step's title as the heading; a conclusion that names the evidence that would change your judgment.</li>
+<li>Developed paragraphs, not bullet points.</li>
+<li>MLA citations with pages, sections or timestamps.</li>
+<li>Submit .docx or .pdf in Canvas, named <code>Lastname_Firstname_POLS203_fall2026secondintegratedassigment</code> (spelled as in the assignment).</li>
+</ul>
+<p style="color:var(--muted);">The full policy and the Integrity Guide are linked in the assignment. This tab summarizes; the assignment governs.</p>
+</section>
+
+<!-- ══════════ TAB 6: HOW IT'S GRADED ══════════ -->
+<section class="tab-panel" id="panel-grade" role="tabpanel" aria-labelledby="tab-grade" tabindex="0">
+<div class="lede">IA #2 demonstrates two college-wide abilities: <strong>Analytical Reasoning</strong> and <strong>Multicultural Awareness</strong>. You must submit both integrated assignments to pass the course.</div>
+
+<div class="table-scroll">
+<table>
+<caption>Table 1. The IA #2 rubric: nine rows, 100 points. Canvas shows the full descriptions for each level.</caption>
+<thead><tr><th style="width:24%">Row</th><th style="width:9%">Points</th><th>What the row looks at</th></tr></thead>
+<tbody>
+<tr><td colspan="3"><strong>Part A (45 points)</strong></td></tr>
+<tr><td>Understanding of IR Theories</td><td>12</td><td>Applying IR theories to real cases, with depth.</td></tr>
+<tr><td>Critical Analysis</td><td>12</td><td>Analysis that answers every part of the question, including where perspectives agree and disagree.</td></tr>
+<tr><td>Research and Evidence</td><td>11</td><td>Research and relevant evidence that support the analysis.</td></tr>
+<tr><td>Clarity and Structure</td><td>10</td><td>A clear, well-organized essay that moves logically from one step to the next.</td></tr>
+<tr><td colspan="3"><strong>Part B (55 points)</strong></td></tr>
+<tr><td>Application of IR Perspectives</td><td>10</td><td>Applying IR perspectives with clear, logical links to the topic.</td></tr>
+<tr><td>Critical Analysis</td><td>10</td><td>Reasoned analysis that connects course concepts to current events.</td></tr>
+<tr><td>Strategic Analysis</td><td>10</td><td>Strategic analysis with recommendations or judgments that you support.</td></tr>
+<tr><td>Development of Themes and Insights</td><td>15</td><td>Developing your themes with IR theories and recent events.</td></tr>
+<tr><td>Clarity and Structure</td><td>10</td><td>A clear, well-organized essay that moves logically from one step to the next.</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card navy">
+<div class="hd">How to use the rubric with your prompts</div>
+<p style="margin:0;">Each numbered step in your question is where you earn these rows. Read the rubric in Canvas before you draft. If a row's wording names a topic that is not in your question, aim for the same skill on your own topic, and ask your instructor if you are unsure. The rubric in Canvas governs.</p>
+</div>
+
+
+<h2>The pre-submission check</h2>
+<p>Most of these come straight from the assignment; the rest protect accuracy. Run through them for each essay.</p>
+<div class="warn">
+<ol style="margin:0;">
+<li><strong>Introduction states a claim</strong> that answers the prompt's question.</li>
+<li><strong>One section per numbered step</strong>, headed with the step's title. A thin section beats a blank one.</li>
+<li><strong>The theory step sets at least two theories against the same evidence</strong> and says which fits better.</li>
+<li><strong>Every source has a locator:</strong> page, paragraph or timestamp.</li>
+<li><strong>Legal words match legal status</strong> (order, warrant, finding, claim).</li>
+<li><strong>No current-events evidence from after Nov 20, 2026</strong>, and a date on each fact you use.</li>
+<li><strong>The affected perspective names whose view it is</strong> (where your prompt asks for one).</li>
+<li><strong>The conclusion names the evidence that would change your judgment.</strong></li>
+<li><strong>Works Cited in MLA 9.</strong></li>
+<li><strong>Declaration signed, box checked in both places, reflection answered, log done if needed.</strong></li>
+<li><strong>File named as the assignment says</strong>, .docx or .pdf.</li>
+</ol>
+</div>
+<p style="color:var(--muted);">The rubric in Canvas governs. This tab explains it.</p>
+</section>
+
+<!-- ══════════ TAB 7: DEADLINES ══════════ -->
+<section class="tab-panel" id="panel-dates" role="tabpanel" aria-labelledby="tab-dates" tabindex="0">
+<div class="countdown-grid cd-grid" role="timer" aria-label="Time left until the IA #2 outline and final deadlines">
+  <div class="countdown">
+    <span class="cd-eyebrow">Milestone 1 · IA #2 Outline</span>
+    <span class="big">Due Thu Dec 3</span>
+    <span class="cd-detail">11:59 pm Pacific time (check Canvas)</span>
+  </div>
+  <div class="countdown secondary">
+    <span class="cd-eyebrow">Milestone 2 · IA #2 Final</span>
+    <span class="big">Due Mon Dec 7</span>
+    <span class="cd-detail">11:59 pm Pacific time (check Canvas)</span>
+  </div>
+</div>
+
+<h2>What's left</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 1. Remaining deadlines. Canvas is the official source; if this table and Canvas disagree, Canvas wins. </caption>
+<thead><tr><th style="width:22%">Due</th><th>Item</th></tr></thead>
+<tbody>
+<tr><td>Mon Nov 30</td><td>Canvas assignment: <strong>Why Israel is in deep trouble: John Mearsheimer with Tom Switzer</strong>, 11:59 pm (the A1 video)</td></tr>
+<tr><td><strong>Thu Dec 3</strong></td><td><span class="chip ready">IA #2</span> <strong>Second Integrated Assignment: Outline</strong> (20 points), 11:59 pm. Extended from Wed Dec 2; Canvas shows the date that counts</td></tr>
+<tr><td>Sat Dec 5</td><td>Late work submission form</td></tr>
+<tr><td>Sun Dec 6</td><td>Exit Interview &amp; Course Feedback (30 points), 11:59 pm</td></tr>
+<tr><td><strong>Mon Dec 7</strong></td><td><span class="chip ready">IA #2</span> <strong>Second Integrated Assignment: Final</strong> (100 points), 11:59 pm Pacific (with the signed declaration, reflection and any AI log inside the document)</td></tr>
+<tr><td>Tue Dec 8</td><td>Final International News Analysis and Report (150 points), 11:59 pm</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="warn">
+<p style="margin:0;"><strong>Watch the last week.</strong> The IA #2 final (Mon Dec 7) and the final News Journal and Report (Tue Dec 8) are due a day apart. Two IA #2 essays take about 14–18 hours in total. Start both now, so the last week is for revising, not starting.</p>
+</div>
+
+<h2>A workable schedule from here</h2>
+<div class="table-scroll">
+<table>
+<caption>Table 2. One way to spread the work. Adjust to your own week.</caption>
+<thead><tr><th style="width:22%">When</th><th>Do</th></tr></thead>
+<tbody>
+<tr><td>Mon Nov 30 – Tue Dec 1</td><td>Make your copy of IA #2. Choose one Part A and one Part B question. Paste each prompt's step titles in as headings, and write a one-sentence claim for each essay. If you chose A1, watch the Mearsheimer–Switzer video (due Mon Nov 30).</td></tr>
+<tr><td>Tue Dec 1 – Wed Dec 2</td><td>Read your required sources and note pages, paragraphs and timestamps. Start the theory step of each essay using the Framework tab. Paste your relevant News Journal entries and forum posts under the right steps.</td></tr>
+<tr><td>Thu Dec 3</td><td><strong>Submit the outline</strong> (20 points): your headings, your two claims, and a source with a locator under each step. You may submit earlier.</td></tr>
+<tr><td>Fri Dec 4</td><td>Draft your Part A essay, one section per step.</td></tr>
+<tr><td>Sat Dec 5 – Sun Dec 6</td><td>Draft your Part B essay. Write both introductions and conclusions. Run the pre-submission check (How It's Graded tab). Late work submission form due Sat. Exit Interview due Sun.</td></tr>
+<tr><td>Mon Dec 7</td><td>Complete the declaration, the reflection and any AI log. <strong>Submit the final.</strong></td></tr>
+<tr><td>Tue Dec 8</td><td>Final News Analysis and Report (150 points).</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="foot"><span>POLS&amp;203 · Fall 2026 · IA #2 Student Guide · Unofficial study guide. Canvas and the IA #2 assignment govern.</span><span>v1.4 · Dec 1, 2026 · built from IA2_203_Guide_Template.html</span></div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+var tabs=[].slice.call(document.querySelectorAll('.tab-btn'));
+function selectTab(btn,focus){
+  tabs.forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false');b.setAttribute('tabindex','-1');});
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');btn.removeAttribute('tabindex');
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+  if(focus)btn.focus();
+}
+tabs.forEach(function(btn,i){
+  if(!btn.classList.contains('active'))btn.setAttribute('tabindex','-1');
+  btn.addEventListener('click',function(){selectTab(btn);window.scrollTo({top:0,behavior:'instant'});});
+  btn.addEventListener('keydown',function(e){
+    var j=null;
+    if(e.key==='ArrowRight')j=(i+1)%tabs.length; else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+    else if(e.key==='Home')j=0; else if(e.key==='End')j=tabs.length-1;
+    if(j!==null){e.preventDefault();selectTab(tabs[j],true);}
+  });
+});
+/* in-tab jump links: make sure the walkthrough tab is showing */
+[].slice.call(document.querySelectorAll('.jump a')).forEach(function(a){
+  a.addEventListener('click',function(){selectTab(document.getElementById('tab-walk'));});
+});
+/* Deadlines (filled by the build script from DATES). Every deadline is 11:59 pm Pacific time.
+   The offset is set in the build script each term (-08:00 in Nov-Dec). Dates show in Pacific time for every viewer. */
+var DUE=[["2026-11-30", "Mearsheimer\u2013Switzer assignment (A1 video)"], ["2026-12-03", "IA #2 outline"], ["2026-12-05", "Late work submission form"], ["2026-12-06", "Exit Interview & Course Feedback"], ["2026-12-07", "IA #2 final"], ["2026-12-08", "Final News Analysis and Report"]];
+var TZ='America/Los_Angeles', PST='-08:00';
+function fmt(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:TZ});}
+function pday(d){return d.toLocaleDateString('en-US',{timeZone:TZ});}
+function updateCountdown(){
+  var now=new Date();
+  function n(x,w){return x+' '+w+(x===1?'':'s');}
+  var MS=[{label:'Milestone 1 · IA #2 Outline',due:'2026-12-03'},{label:'Milestone 2 · IA #2 Final',due:'2026-12-07'}];
+  var t=MS.map(function(x){return new Date(x.due+'T23:59:00'+PST);});
+  var gap=Math.round((t[1]-t[0])/86400000);
+  var cards=MS.map(function(x,i){
+    var target=t[i], ms=target-now, cls='countdown'+(i?' secondary':''), big, detail;
+    var when=fmt(target)+', 11:59 pm Pacific time';
+    if(ms<=0){cls='countdown passed';big='Closed';detail='Was due '+when+'.';}
+    else{
+      var d=Math.floor(ms/86400000), h=Math.floor((ms%86400000)/3600000), m=Math.floor((ms%3600000)/60000);
+      var left=(h>0?n(h,'hour')+', ':'')+n(m,'minute')+' left';
+      big = pday(now)===pday(target) ? 'Due today: '+left : (d>=1 ? n(d,'day')+', '+n(h,'hour') : 'Due tomorrow: '+left);
+      detail='Due '+when+(i?' · '+n(gap,'day')+' after the outline':'')+' (check Canvas)';
+    }
+    return '<div class="'+cls+'"><span class="cd-eyebrow">'+x.label+'</span><span class="big">'+big+'</span><span class="cd-detail">'+detail+'</span></div>';
+  }).join('');
+  [].forEach.call(document.querySelectorAll('.cd-grid'),function(el){if(el.innerHTML!==cards)el.innerHTML=cards;});
+  var list=document.getElementById('next-up');
+  if(list){
+    var next=DUE.filter(function(x){return new Date(x[0]+'T23:59:00'+PST)>=now;}).slice(0,3);
+    var items='<li>Make your own copy of the IA #2 Google Doc (the link at the top of the assignment) and choose your two questions.</li>';
+    next.forEach(function(x){items+='<li><strong>'+fmt(new Date(x[0]+'T12:00:00'+PST))+':</strong> '+x[1]+'</li>';});
+    list.innerHTML=items;
+  }
+}
+/* Recompute on load and every minute, so the count stays current in a tab left open. */
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',updateCountdown);}else{updateCountdown();}
+setInterval(updateCountdown,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)updateCountdown();});
+</script>
+</body>
+</html>
