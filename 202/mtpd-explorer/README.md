@@ -36,6 +36,7 @@ Update the page, the "Last checked" line and this README when any of these happe
 For each update: change the number, change its source and date in both the page's Sources table and this README, bump the version, and write one line in the log below. GitHub history keeps every earlier version.
 
 ## Version log
+- v3.2 (Dec 2, 2026): sovereignty lens reframed as "sovereignty and turnout" (tribal nations as governments; citizens as voters). Added CIRCLE youth turnout, AARC/BSP Native voter poll via Brookings, Brennan Center tribal-land turnout gap, AZ-2 result, Cook Nov 9 House analysis.
 - v3.1 (Dec 1, 2026): accessibility and layout stress test: no clipped or overflowing labels at 360/720/1000/1280 px in light and dark themes; all diagram text 12 px or larger; diagram scrolls sideways on phones; accent and muted colors raised to WCAG AA.
 - v3 (Dec 1, 2026): path calculator with Nebraska/Maine districts and a winner-take-all switch; Sources and dates section.
 - v2 (Dec 1, 2026): framework layer names; institutions at each time scale; Scenarios A/B/C; Florida and Texas.
