@@ -4,7 +4,7 @@ Interactive teaching tool for POLS&202 (Dr. Parakh Hoon, South Puget Sound Commu
 Shows how five layers of time (Multi-Temporal Political Development) and the institutions at each layer combine to produce an election result, for 2024, 2026 and 2028 (conditional), plus a 2028 Electoral College path calculator.
 
 - **Live page:** https://parakhhoon.github.io/202/mtpd-explorer/
-- **Version:** 3.1 · last checked December 1, 2026
+- **Version:** 3.9 · last checked December 2, 2026
 - **Not a forecast.** Scenarios A/B/C come from the MTPD framework with odds set by judgment (January 2026). Paths are Electoral College arithmetic.
 
 ## Sources
@@ -24,6 +24,8 @@ Every number on the page comes from one of these. Items marked "check" on the pa
 | Nebraska winner-take-all bill | Nebraska Legislature, Unicameral Update (https://update.legislature.ne.gov/?p=38396) | Apr 8, 2025 |
 | Candidates named for 2028 | Philadelphia Inquirer and Just the News (Republicans); TNND/WJLA (Democrats) | Nov 2026 |
 | Framework and scenarios | MTPD Framework Core and MTPD 2028 Presidential Analysis (course files) | Jan 2026; v2 draft Dec 1, 2026 |
+| Louisiana v. Callais and 2028 redistricting | ACS SCOTUS update (https://www.acslaw.org/scotus_update/louisiana-v-callais/); Bloomberg Law; NCSL/Stateline | Apr–June 2026 |
+| 2028 Senate map | NBC News; Fox News Digital (as cited in the course deck) | Nov 2026 |
 | Regional cultures | Colin Woodard, American Nations and later articles | 2011; 2024–26 |
 
 ## Keeping it accurate (update rule)
@@ -36,6 +38,8 @@ Update the page, the "Last checked" line and this README when any of these happe
 For each update: change the number, change its source and date in both the page's Sources table and this README, bump the version, and write one line in the log below. GitHub history keeps every earlier version.
 
 ## Version log
+- v3.9 (Dec 2, 2026): balanced 2028 tab. Matched Democratic and Republican pathways for President, Senate, House and candidate fit, each with seats and states, "helps if" conditions to watch in 2027, and a "reversed if" line. Scenario A/B/C conditions rewritten to look forward (2026 results marked as background). New factors: House battleground, candidate fit, maps after Callais. New places: MN, NH, VA (Republican reach); House battleground. Sources: Callais; 2028 Senate map.
+- v3.3–v3.8 (Dec 2, 2026): forecast tests, 2028 names, Texas vs. Florida pathway, chain builder and IA #2 table (see GitHub history).
 - v3.2 (Dec 2, 2026): sovereignty lens reframed as "sovereignty and turnout" (tribal nations as governments; citizens as voters). Added CIRCLE youth turnout, AARC/BSP Native voter poll via Brookings, Brennan Center tribal-land turnout gap, AZ-2 result, Cook Nov 9 House analysis.
 - v3.1 (Dec 1, 2026): accessibility and layout stress test: no clipped or overflowing labels at 360/720/1000/1280 px in light and dark themes; all diagram text 12 px or larger; diagram scrolls sideways on phones; accent and muted colors raised to WCAG AA.
 - v3 (Dec 1, 2026): path calculator with Nebraska/Maine districts and a winner-take-all switch; Sources and dates section.
