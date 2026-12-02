@@ -4,7 +4,7 @@ Interactive teaching tool for POLS&202 (Dr. Parakh Hoon, South Puget Sound Commu
 Shows how five layers of time (Multi-Temporal Political Development) and the institutions at each layer combine to produce an election result, for 2024, 2026 and 2028 (conditional), plus a 2028 Electoral College path calculator.
 
 - **Live page:** https://parakhhoon.github.io/202/mtpd-explorer/
-- **Version:** 3 · last checked December 1, 2026
+- **Version:** 3.1 · last checked December 1, 2026
 - **Not a forecast.** Scenarios A/B/C come from the MTPD framework with odds set by judgment (January 2026). Paths are Electoral College arithmetic.
 
 ## Sources
@@ -36,6 +36,7 @@ Update the page, the "Last checked" line and this README when any of these happe
 For each update: change the number, change its source and date in both the page's Sources table and this README, bump the version, and write one line in the log below. GitHub history keeps every earlier version.
 
 ## Version log
+- v3.1 (Dec 1, 2026): accessibility and layout stress test: no clipped or overflowing labels at 360/720/1000/1280 px in light and dark themes; all diagram text 12 px or larger; diagram scrolls sideways on phones; accent and muted colors raised to WCAG AA.
 - v3 (Dec 1, 2026): path calculator with Nebraska/Maine districts and a winner-take-all switch; Sources and dates section.
 - v2 (Dec 1, 2026): framework layer names; institutions at each time scale; Scenarios A/B/C; Florida and Texas.
 - v1 (Dec 1, 2026): first release.

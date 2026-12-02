@@ -14,10 +14,10 @@
    TYPE Public Sans throughout (US government typeface), weights 400/600/800
    LAYOUT tabs across the top, diagram full width, details panel below on phone and beside on wide screens */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#10141a,#e8ecf2);--muted:light-dark(#4a5563,#a7b1bf);
+--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#10141a,#e8ecf2);--muted:light-dark(#3f4854,#a7b1bf);
 --line:light-dark(#c9d1dc,#33404f);--card:light-dark(#ffffff,#18202a);
 --s5:light-dark(#f2f5f9,#1a222c);--s4:light-dark(#e6ebf2,#1e2833);--s3:light-dark(#d8e0ea,#23303d);--s2:light-dark(#c9d3e0,#293847);--s1:light-dark(#b8c5d6,#2f4052);
---rule:light-dark(#fff4e6,#2b2218);--acc:light-dark(#d9480f,#ff8a4c);--acc2:light-dark(#fff1e8,#3a2216)}
+--rule:light-dark(#fff4e6,#2b2218);--acc:light-dark(#b93a06,#ff8a4c);--acc2:light-dark(#fff1e8,#3a2216)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tab,.chip,.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-weight:600}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip{min-height:38px;padding:6px 12px;font-weight:600;font-size:14px}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1419)}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .row b{font-size:14px;margin-right:4px}
@@ -86,7 +86,8 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertic
 .chk input{width:22px;height:22px}
 a{color:light-dark(#1d4ed8,#93c5fd)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:639px){.fig{height:780px}}
+@media(max-width:699px){.figwrap{overflow-x:auto;border-radius:10px}.fig{min-width:700px;height:660px}}
+.swipe{display:none}@media(max-width:699px){.swipe{display:block}}
 @media print{.tabs,.row,.fig,#builder{display:none}.list{display:block!important}}
 </style>
 </head>
@@ -102,14 +103,14 @@ a{color:light-dark(#1d4ed8,#93c5fd)}
 <div class="row" id="places"><b>Places:</b></div>
 <div class="grid">
 <div>
-<div class="fig" id="fig"><svg id="svg" role="img" aria-labelledby="figdesc"></svg></div>
+<p class="small swipe">On a phone, swipe sideways to see the whole diagram, or use the text version below.</p><div class="figwrap"><div class="fig" id="fig"><svg id="svg" role="img" aria-labelledby="figdesc"></svg></div></div>
 <p id="figdesc" class="sr">Diagram of five time layers, a rules column and the outcome. A full text version follows the diagram.</p>
 <div class="legend">
 <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2"/></svg> constrains or channels</span>
 <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="2 4"/></svg> filtered by rules</span>
 <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="10 5"/></svg> feeds back into the next cycle</span>
 <span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="8 3 2 3"/></svg> contested link</span>
-<span>Right-hand column: institutions at each time scale. Dashed box = formal rule; dotted box = informal institution</span>
+<span>Lower layers constrain more; upper layers leave more room for choice.</span><span>Right-hand column: institutions at each time scale. Dashed box = formal rule; dotted box = informal institution</span>
 </div>
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -143,7 +144,7 @@ a{color:light-dark(#1d4ed8,#93c5fd)}
 
 <section class="band" id="sources" style="background:var(--s5)">
 <h2>Sources and dates</h2>
-<p class="small">Last checked: December 1, 2026. Version 3. Each number in this page comes from one of these sources; anything marked "check" is not yet verified against a primary source. Texas 2026 results stay unofficial until the state canvass (deadline Dec 7, 2026).</p>
+<p class="small">Last checked: December 1, 2026. Version 3.1. Each number in this page comes from one of these sources; anything marked "check" is not yet verified against a primary source. Texas 2026 results stay unofficial until the state canvass (deadline Dec 7, 2026).</p>
 <div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Source</th><th>Date</th></tr></thead><tbody id="srcBody"></tbody></table></div>
 </section>
 <section class="band list" id="list" style="background:var(--s5)">
@@ -152,7 +153,7 @@ a{color:light-dark(#1d4ed8,#93c5fd)}
 </section>
 
 <footer class="band small">
-<p>Built for POLS&amp;202, Dr. Hoon. Version 3, Dec 1, 2026. Naming: Scenarios A/B/C are 2028 outcomes in the MTPD framework; Paths are Electoral College arithmetic. Framework: MTPD Framework Core and the MTPD 2028 Presidential Analysis (course files). Figures come from the course deck's cited sources and the instructor's Florida/Texas reference; items marked "check" are not yet verified against a primary source. Native nations are sovereign polities: the sovereignty question in the lenses is a research prompt, not a finding.</p>
+<p>Built for POLS&amp;202, Dr. Hoon. Version 3.1, Dec 1, 2026. Naming: Scenarios A/B/C are 2028 outcomes in the MTPD framework; Paths are Electoral College arithmetic. Framework: MTPD Framework Core and the MTPD 2028 Presidential Analysis (course files). Figures come from the course deck's cited sources and the instructor's Florida/Texas reference; items marked "check" are not yet verified against a primary source. Native nations are sovereign polities: the sovereignty question in the lenses is a research prompt, not a finding.</p>
 </footer>
 
 <script>
@@ -183,7 +184,7 @@ general:{label:'The framework',outcome:{t:'An election result',d:'Who won, where
  {id:'r1',l:'L1',k:'R',t:'Electoral College, Senate apportionment',d:'Constitutional compromises weight geography: a few states decide the presidency; small states weigh more in the Senate.',ia:['2b','7.2']},
  {id:'r2',l:'L2',k:'R',t:'Filibuster, maps, court precedents',d:'Who draws the lines, and which rules courts allow, decide which House seats can swing.',ia:['7.4']},
  {id:'r3',l:'L3',k:'R',t:'Primary rules',d:'Who can vote in primaries and in what order shapes which candidates reach November.',ia:['8c']},
- {id:'r4',l:'L3',k:'I',t:'Party networks and endorsements',d:'Informal institution: donors, activists and endorsers who coordinate behind candidates.',ia:['8c']},
+ {id:'r4',l:'L3',k:'I',t:'Party networks',d:'Informal institution: donors, activists and endorsers who coordinate behind candidates.',ia:['8c']},
  {id:'r5',l:'L4',k:'R',t:'Election calendar',d:'Midterms have smaller, different electorates than presidential years.',ia:['3a']},
  {id:'r6',l:'L5',k:'R',t:'Voting laws, administration',d:'Registration, early voting and counting rules shape who votes and how fast results come in.',ia:['7.3']}
  ],
@@ -204,7 +205,7 @@ y2024:{label:'2024',outcome:{t:'Trump 312 electoral votes',d:'Won all seven swin
  {id:'a8',l:'L5',t:'Late candidate switch',d:'Biden withdrew in July 2024; Harris ran a short campaign.',ia:['8c']},
  {id:'a9',l:'L5',t:'Campaign and turnout',d:'Which voters each side mobilized. Compare VAP and VEP (1a).',ia:['1a']},
  {id:'ra',l:'L1',k:'R',t:'Electoral College',d:'A popular-vote margin becomes a 312-vote win when all swing states break one way.',ia:['1b','2b']},
- {id:'rb',l:'L4',k:'R',t:'Presidential-year electorate',d:'Larger and different from a midterm electorate; low-propensity voters take part.',ia:['1a']}
+ {id:'rb',l:'L4',k:'R',t:'Larger electorate in presidential years',d:'Larger and different from a midterm electorate; low-propensity voters take part.',ia:['1a']}
  ],
  links:[['a2','a4','c','Job loss in non-college regions deepens the education divide.'],['a3','a4','c','Sorted parties make education a vote cue.'],['a6','a7','a','Price pain lowers approval of the party in power.'],['a7','a8','c','A weak record and the incumbent\'s standing led to the late switch.'],['a8','a9','c','A short campaign limits persuasion and organizing time.'],['a9','rb','f','Turnout operations meet a large, low-propensity electorate.'],['a4','ra','f','Education-sorted coalitions are weighted by state.'],['a5','ra','f','Sun Belt states turn on Latino and young voters.'],['a1','a5','c','Regional context changes what group labels mean.'],['rb','ra','f',''],['ra','OUT','f','Seven swing states decide 312.']],
  paths:[{n:'Price referendum',seq:['a6','a7','a8','a9','rb','ra','OUT'],s:'Prices weigh on the incumbent party; a late switch has little time to change the range set by conditions.'},{n:'Coalition shift',seq:['a2','a4','a5','ra','OUT'],s:'Long-run changes in coalitions meet a state-weighted rule.'}],
@@ -243,7 +244,7 @@ y2028:{label:'2028 (conditional)',outcome:{t:'Not yet decided',d:'Scenarios only
  {id:'rc3',l:'L1',k:'R',t:'Senate map',d:'35 seats; Republicans defend 19 and need a net gain of 6 or 7.',ia:['7.2']},
  {id:'rc4',l:'L3',k:'R',t:'Primary calendars',d:'Primary order shapes the nominee (Democrats: South Carolina first; Republicans: Iowa first, per the deck).',ia:['8c']},
  {id:'rc5',l:'L5',k:'I',t:'Trump\'s endorsement',d:'Informal institution: whether and whom Trump endorses may shape the Republican field.',ia:['8c']},
- {id:'rc6',l:'L4',k:'R',t:'Presidential-year electorate',d:'About 160M voters vs. about 120M in a midterm (framework estimate). Low-propensity voters return.',ia:['8b']}
+ {id:'rc6',l:'L4',k:'R',t:'Larger electorate in presidential years',d:'About 160M voters vs. about 120M in a midterm (framework estimate). Low-propensity voters return.',ia:['8b']}
  ],
  links:[['c1','c2','c','Deep structure sets how far any coalition can move.'],['c4','c2','a','If prices fall and the war ends, the 2026 coalition is harder to hold.'],['c3','c2','c','Group shifts decide whether 2026 was a turn or a blip.'],['c6','c4','c','How new governors perform becomes evidence for or against each party.'],['rc1','c5','c','No Trump on the ballot opens both nominations.'],['rc4','c5','f','The calendar shapes which nominee survives.'],['rc5','c5','f','An endorsement can consolidate a field.'],['c5','c2','x','A nominee can widen or narrow the coalition: contested.'],['rc6','c2','f','A larger electorate tests whether the midterm coalition transfers.'],['c2','rc2','f','Coalitions meet the electoral map.'],['c2','rc3','f','Coalitions meet the Senate map.'],['rc2','OUT','f',''],['rc3','OUT','f','']],
  paths:[{n:'A: Democratic victory',seq:['c4','c2','rc2','OUT'],s:'Framework scenario A (judgment odds set Jan 2026: 45%). Pathway: hold MI, WI, PA (44) and add GA, NC or AZ.',trig:[['2026 Democratic wave of 25+ seats','met (about +45)'],['Trump approval under 45%','met (under 40% in Nov 2026)'],['Economy neutral or negative','open: watch 2027'],['Abortion or democracy salient','open: watch 2027']]},{n:'B: Republican victory',seq:['c4','c3','c2','rc2','OUT'],s:'Framework scenario B (judgment odds: 40%). Pathway: hold the 2024 states, possibly add MN, NH, VA.',trig:[['Republicans hold the House loss under 20 seats','not met'],['Economy perceived as improving','open: watch 2027'],['2024 coalition consolidates','open: young and Latino polling']]},{n:'C: Razor-thin',seq:['rc6','c2','rc2','OUT'],s:'Framework scenario C (judgment odds: 15%). Decided by 10,000 to 50,000 votes in one state, as in 2000 and 2020.',trig:[['Mixed 2026 results','not met'],['Economy neutral','open'],['Strong candidates on both sides','open']]},{n:'Nominee effect',seq:['rc1','c5','c2','OUT'],s:'Without Trump on the ballot, the nominee may matter more than in 2020 or 2024.'}],
@@ -257,20 +258,21 @@ try{const h=location.hash.slice(1);if(ORDER.includes(h))cur=h;}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function nodeOf(id){const d=T[cur];if(id==='OUT')return{id:'OUT',l:'O',t:d.outcome.t,d:d.outcome.d,ia:[]};return d.nodes.find(n=>n.id===id);}
-function wrap(t,max,ml){ml=ml||3;const w=t.split(' '),out=[];let line='';for(const x of w){if((line+' '+x).trim().length>max&&line){out.push(line);line=x}else line=(line+' '+x).trim()}if(line)out.push(line);return out.slice(0,ml);}
+function wrap(t,max,ml){ml=ml||3;const w=[];t.split(' ').forEach(x=>{while(x.length>max){w.push(x.slice(0,max-1)+'-');x=x.slice(max-1);}w.push(x);}),out=[];let line='';for(const x of w){if((line+' '+x).trim().length>max&&line){out.push(line);line=x}else line=(line+' '+x).trim()}if(line)out.push(line);return out.slice(0,ml);}
 let pos={};
 function draw(){
  const s=$('svg'),W=s.clientWidth,H=s.clientHeight,d=T[cur];if(!W)return;
- const narrow=W<640,gut=narrow?0:138,top=8,bh=(H-top-8)/5;
+ const narrow=W<640,compact=W<900,gut=compact?0:138,top=8,bh=(H-top-8)/5;
  const xR0=W*(narrow?.55:.66),xO0=W*(narrow?.80:.855);
  let g='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>';
- LAYERS.forEach((L,i)=>{const y=top+i*bh;g+=`<rect x="0" y="${y}" width="${xR0-6}" height="${bh}" fill="var(${L.fill})"/>`;if(!narrow)g+=`<text x="10" y="${y+20}" font-size="12.5" font-weight="800">${esc(L.name)}</text><text x="10" y="${y+36}" font-size="12" style="fill:var(--muted)">${esc(L.span)}</text><text x="10" y="${y+51}" font-size="12" style="fill:var(--muted)">class: ${esc(L.student)}</text>`;else g+=`<text x="6" y="${y+14}" font-size="11" font-weight="800">${esc(L.name)}</text>`;});
- if(!narrow)g+=`<text x="${xR0-12}" y="${top+14}" font-size="11" text-anchor="end" style="fill:var(--muted)">more room for choice ↑</text><text x="${xR0-12}" y="${H-12}" font-size="11" text-anchor="end" style="fill:var(--muted)">stronger constraint ↓</text>`;
+ LAYERS.forEach((L,i)=>{const y=top+i*bh;g+=`<rect x="0" y="${y}" width="${xR0-6}" height="${bh}" fill="var(${L.fill})"/>`;if(!compact)g+=`<text x="10" y="${y+20}" font-size="12.5" font-weight="800">${esc(L.name)}</text><text x="10" y="${y+36}" font-size="12" style="fill:var(--muted)">${esc(L.span)}</text><text x="10" y="${y+51}" font-size="12" style="fill:var(--muted)">class: ${esc(L.student)}</text>`;else g+=`<text x="8" y="${y+16}" font-size="12"><tspan font-weight="800">${esc(L.name)}</tspan><tspan style="fill:var(--muted)"> · ${esc(L.span)} · class: ${esc(L.student)}</tspan></text>`;});
+ if(!compact)g+=`<text x="${xR0-12}" y="${top+14}" font-size="12" text-anchor="end" style="fill:var(--muted)">more room for choice ↑</text><text x="${xR0-12}" y="${H-12}" font-size="12" text-anchor="end" style="fill:var(--muted)">stronger constraint ↓</text>`;
  g+=`<rect x="${xR0}" y="0" width="${xO0-xR0-6}" height="${H}" fill="var(--rule)"/>`;
- pos={};const nw=narrow?Math.min(118,(xR0-12)/2.2):Math.min(170,(xR0-gut-20)/3.1),nh=narrow?62:60;
- LAYERS.forEach((L,i)=>{const ns=d.nodes.filter(n=>n.l===L.id&&!n.k);const span=xR0-gut-16;ns.forEach((n,k)=>{const cx=gut+8+span*(k+.5)/ns.length;const cy=top+i*bh+bh/2+(narrow?6:4);pos[n.id]={x:cx,y:cy,w:Math.min(nw,span/ns.length-10),h:nh};});});
+ pos={};const nw=narrow?Math.min(118,(xR0-12)/2.2):Math.min(180,(xR0-gut-20)/2.4),nh=narrow?62:60;
+ LAYERS.forEach((L,i)=>{const ns=d.nodes.filter(n=>n.l===L.id&&!n.k);const span=xR0-gut-16;ns.forEach((n,k)=>{const cx=gut+8+span*(k+.5)/ns.length;const cy=top+i*bh+bh/2+(compact?9:4);pos[n.id]={x:cx,y:cy,w:Math.min(nw,span/ns.length-10),h:nh};});});
  LAYERS.forEach((Ly,i)=>{const rs=d.nodes.filter(n=>n.k&&n.l===Ly.id);rs.forEach((n,k)=>{const sub=(bh-8)/rs.length;pos[n.id]={x:(xR0+xO0-6)/2,y:top+i*bh+4+sub*(k+.5),w:xO0-xR0-16,h:Math.min(sub-8,narrow?70:62)};});});
  pos.OUT={x:(xO0+W)/2,y:H/2,w:W-xO0-12,h:Math.min(260,H*.45)};
+ d.nodes.forEach(n=>{const p=pos[n.id];if(!p)return;const fs=narrow?12:13;const ls=wrap(n.t+(n.k==='I'?' (informal)':''),Math.max(8,Math.floor((p.w-10)/(fs*.56))),9);const nk=n.k?d.nodes.filter(m=>m.k&&m.l===n.l).length:1;const cap=(bh-8)/nk-6;const need=ls.length*fs*1.2+12;if(need>p.h)p.h=Math.min(need,cap);});
  d.links.forEach((L,i)=>{const a=pos[L[0]],b=pos[L[1]];if(!a||!b)return;const on=hiEdges.has(i),dim=(hiEdges.size&&!on);const dash=L[2]==='f'?'2 4':L[2]==='b'?'10 5':L[2]==='x'?'8 3 2 3':'';
   const back=L[2]==='b';
   const clip=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y;if(!dx&&!dy)return{x:p.x,y:p.y};const tx=dx?(p.w/2)/Math.abs(dx):1e9,ty=dy?(p.h/2)/Math.abs(dy):1e9,t=Math.min(tx,ty);return{x:p.x+dx*t,y:p.y+dy*t};};
@@ -278,11 +280,11 @@ function draw(){
   const path=back?`M${a.x},${a.y+a.h/2}C${a.x},${H-4} ${b.x},${H-4} ${b.x},${b.y+b.h/2}`:`M${A.x},${A.y}Q${mx},${my+off} ${B.x},${B.y}`;
   g+=`<path class="edge${on?' on':''}${dim?' dim':''}" d="${path}" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#${on?'arA':'ar'})"/>`;});
  const allN=[...d.nodes,{id:'OUT',l:'O',t:d.outcome.t}];
- allN.forEach(n=>{const p=pos[n.id];if(!p)return;const on=hiSet.has(n.id)||sel===n.id,dim=hiSet.size&&!hiSet.has(n.id)&&sel!==n.id;const fs=narrow?(n.id==='OUT'?12:10.5):(n.id==='OUT'?15:13);const lines=wrap(n.t+(n.k==='I'?' (informal)':''),Math.max(8,Math.floor((p.w-10)/(fs*.56))),Math.max(2,Math.floor((p.h-6)/(fs*1.2))));
+ allN.forEach(n=>{const p=pos[n.id];if(!p)return;const on=hiSet.has(n.id)||sel===n.id,dim=hiSet.size&&!hiSet.has(n.id)&&sel!==n.id;const fs0=narrow?(n.id==='OUT'?13:12):(n.id==='OUT'?(compact?13:15):13);const lw=Math.max(...(n.t+(n.k==='I'?' (informal)':'')).split(' ').map(x=>x.length));const fs=fs0;const lines=wrap(n.t+(n.k==='I'?' (informal)':''),Math.max(8,Math.floor((p.w-10)/(fs*.56))),Math.max(2,Math.floor((p.h-6)/(fs*1.2))));
   const cls='node'+(n.k==='R'?' rule':'')+(n.k==='I'?' rule informal':'')+(on?' on':'')+(dim?' dim':'');
   g+=`<g class="${cls}" tabindex="0" role="button" data-id="${n.id}" aria-label="${esc(n.t)}"><rect x="${p.x-p.w/2}" y="${p.y-p.h/2}" width="${p.w}" height="${p.h}" rx="8" ${n.id==='OUT'?'style="fill:var(--ink)"':''}/>`;
   lines.forEach((ln,k)=>{g+=`<text x="${p.x}" y="${p.y+(k-(lines.length-1)/2)*(fs*1.2)+fs*.35}" font-size="${fs}" font-weight="${n.id==='OUT'?800:600}" text-anchor="middle" ${n.id==='OUT'?'style="fill:var(--bg)"':''}>${esc(ln)}</text>`;});
-    if(n.v)g+=`<text x="${p.x+p.w/2}" y="${p.y-p.h/2-4}" font-size="11" font-weight="600" text-anchor="end" style="fill:var(--acc)">check</text>`;
+    if(n.v)g+=`<text x="${p.x+p.w/2}" y="${p.y-p.h/2-4}" font-size="12" font-weight="600" text-anchor="end" style="fill:var(--acc)">check</text>`;
   g+='</g>';});
  s.innerHTML=g;
  s.querySelectorAll('.node').forEach(el=>{el.addEventListener('click',()=>pick(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el.dataset.id)}});});
