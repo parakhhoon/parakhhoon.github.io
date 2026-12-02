@@ -7,6 +7,7 @@ Student-facing guides for POLS&203 International Relations, Fall 2026. Public by
 | Landing page | https://parakhhoon.github.io/ |
 | IA #2 Student Guide | https://parakhhoon.github.io/203/ |
 | Final News Analysis and Report Student Guide | https://parakhhoon.github.io/203/news/ |
+| POLS&202 MTPD Election Explorer | https://parakhhoon.github.io/202/mtpd-explorer/ |
 
 The POLS&202 guides stay at https://parakhhoon.github.io/pols202-ia-guides/.
 
@@ -18,7 +19,8 @@ The POLS&202 guides stay at https://parakhhoon.github.io/pols202-ia-guides/.
 - `build/203/News_Guide_Body.html`: the page body of the news guide.
 - `build/203/build_news_guide.py`: builds `203/news/index.html`. It reads dates and the policy link from CONFIG in `build_ia2_203_guide.py`, so the two guides agree.
 - `203/`, `203/news/`: built output. Do not hand-edit; the next build overwrites it.
-- `index.html`: landing page linking both guides.
+- `index.html`: landing page linking the guides.
+- `202/mtpd-explorer/`: the MTPD Election Explorer, a single hand-maintained page (not built by a script). Its own README lists sources and the update rule.
 
 ## Update each term
 

@@ -1,0 +1,41 @@
+# MTPD Election Explorer
+
+Interactive teaching tool for POLS&202 (Dr. Parakh Hoon, South Puget Sound Community College).
+Shows how five layers of time (Multi-Temporal Political Development) and the institutions at each layer combine to produce an election result, for 2024, 2026 and 2028 (conditional), plus a 2028 Electoral College path calculator.
+
+- **Live page:** https://parakhhoon.github.io/202/mtpd-explorer/
+- **Version:** 3 · last checked December 1, 2026
+- **Not a forecast.** Scenarios A/B/C come from the MTPD framework with odds set by judgment (January 2026). Paths are Electoral College arithmetic.
+
+## Sources
+
+Every number on the page comes from one of these. Items marked "check" on the page are not yet verified against a primary source.
+
+| What | Source | Date |
+|---|---|---|
+| 2026 House and Senate results | AP 2026 election results (https://apnews.com/projects/elections-2026); NYT | AP as of Nov 25, 2026; NYT Nov 22, 2026 |
+| Trump approval before the 2026 election | Silver Bulletin average; AP Voter Poll | Nov 2, 2026 |
+| Party polarization 1949–2025 | Voteview DW-NOMINATE (https://voteview.com) | 2025 |
+| Early 2025 signals | Kyle Kondik, Sabato's Crystal Ball (https://centerforpolitics.org/crystalball/) | 2025–26 |
+| Florida 2026 results | AP (certified Nov 17, 2026); Florida canvassing commission | Dec 1, 2026 |
+| Texas 2026 results (unofficial until the Dec 7, 2026 canvass) | Texas Secretary of State (https://electionresults.sos.state.tx.us/results.html); AP | Nov 4 and Nov 16, 2026 |
+| Mid-decade maps | Texas Tribune; WLRN; Votebeat | Apr–Nov 2026 |
+| 2024 electoral votes and 2020 allocation | National Archives (https://www.archives.gov/electoral-college) | 2024 |
+| Nebraska winner-take-all bill | Nebraska Legislature, Unicameral Update (https://update.legislature.ne.gov/?p=38396) | Apr 8, 2025 |
+| Candidates named for 2028 | Philadelphia Inquirer and Just the News (Republicans); TNND/WJLA (Democrats) | Nov 2026 |
+| Framework and scenarios | MTPD Framework Core and MTPD 2028 Presidential Analysis (course files) | Jan 2026; v2 draft Dec 1, 2026 |
+| Regional cultures | Colin Woodard, American Nations and later articles | 2011; 2024–26 |
+
+## Keeping it accurate (update rule)
+
+Update the page, the "Last checked" line and this README when any of these happens:
+1. **A certification event:** Texas state canvass (Dec 7, 2026); final AP House count.
+2. **A rule change:** Nebraska or Maine changes how it awards electoral votes; new court rulings on maps.
+3. **Each quarter before IA #2 runs** (March and June 2027): check approval, candidates named, scenario trigger status.
+
+For each update: change the number, change its source and date in both the page's Sources table and this README, bump the version, and write one line in the log below. GitHub history keeps every earlier version.
+
+## Version log
+- v3 (Dec 1, 2026): path calculator with Nebraska/Maine districts and a winner-take-all switch; Sources and dates section.
+- v2 (Dec 1, 2026): framework layer names; institutions at each time scale; Scenarios A/B/C; Florida and Texas.
+- v1 (Dec 1, 2026): first release.

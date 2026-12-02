@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTPD Election Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a civics teaching tool, calm and exact
+   IDEA a geologic cross-section: deep strata of time under the surface result, with the rules acting as a sieve
+   PICTURE five time strata (deepest at the bottom), factor markers in each, a rules column, the outcome at right; arrows show how layers feed each other
+   COLOUR slate strata ramp, ink near-black, one orange accent for the traced path
+   TYPE Public Sans throughout (US government typeface), weights 400/600/800
+   LAYOUT tabs across the top, diagram full width, details panel below on phone and beside on wide screens */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#10141a,#e8ecf2);--muted:light-dark(#4a5563,#a7b1bf);
+--line:light-dark(#c9d1dc,#33404f);--card:light-dark(#ffffff,#18202a);
+--s5:light-dark(#f2f5f9,#1a222c);--s4:light-dark(#e6ebf2,#1e2833);--s3:light-dark(#d8e0ea,#23303d);--s2:light-dark(#c9d3e0,#293847);--s1:light-dark(#b8c5d6,#2f4052);
+--rule:light-dark(#fff4e6,#2b2218);--acc:light-dark(#d9480f,#ff8a4c);--acc2:light-dark(#fff1e8,#3a2216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0 0 8px;line-height:1.2}
+h3{font-size:17px;margin:14px 0 4px}
+p{margin:0 0 10px;max-width:70ch}
+.lede{color:var(--muted);max-width:72ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.tab,.chip,.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-weight:600}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{min-height:38px;padding:6px 12px;font-weight:600;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.row b{font-size:14px;margin-right:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:1100px){.grid{grid-template-columns:minmax(0,1fr) 360px}}
+.fig{position:relative;height:clamp(560px,62vw,660px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--s5)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Public Sans",system-ui,sans-serif;fill:var(--ink)}
+.node{cursor:pointer}
+.node rect{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.node.rule rect{fill:var(--rule);stroke-dasharray:5 3}
+.node.informal rect{stroke-dasharray:1.5 3;stroke-width:1.8}
+.node.dim{opacity:.28}
+.node.on rect{stroke:var(--acc);stroke-width:3}
+.node:focus{outline:none}.node:focus-visible rect{stroke:var(--acc);stroke-width:3}
+.edge{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.55}
+.edge.on{stroke:var(--acc);opacity:1;stroke-width:3}
+.edge.dim{opacity:.12}
+.panel{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
+.panel ul{padding-left:18px;margin:6px 0}
+.panel li{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--s3);margin:0 4px 4px 0}
+.verify{background:var(--acc2);color:var(--ink)}
+.small{font-size:14px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);margin-top:8px}
+.legend svg{vertical-align:middle}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}
+textarea{width:100%;min-height:110px;font:16px/1.5 "Public Sans",sans-serif;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.list .lay{border-left:6px solid var(--s1);padding:6px 10px;margin:8px 0;background:var(--s5)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.tally{margin:14px 0}
+.tbar{position:relative;height:46px;display:flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg{height:100%;transition:width .25s}
+.dseg{background:#1f5fa8}
+.rseg{background:repeating-linear-gradient(45deg,#b8322a 0 8px,#cf5a52 8px 12px);flex:1}
+.mark{position:absolute;left:calc(270/538*100%);top:-4px;bottom:-4px;border-left:3px dashed var(--ink)}
+.big{font-size:24px;font-weight:800;margin:10px 0 2px}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:8px}
+.st{min-height:52px;border:2px solid var(--line);border-radius:8px;background:var(--card);text-align:left;padding:6px 10px;font-weight:600}
+.st[data-p=D]{border-color:#1f5fa8;box-shadow:inset 6px 0 0 #1f5fa8}
+.st[data-p=R]{border-color:#b8322a;box-shadow:inset 6px 0 0 #b8322a}
+.st[disabled]{opacity:.5;cursor:not-allowed}
+.st small{display:block;font-weight:400;color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px}
+a{color:light-dark(#1d4ed8,#93c5fd)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:639px){.fig{height:780px}}
+@media print{.tabs,.row,.fig,#builder{display:none}.list{display:block!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+<h1>How layers of time build an election result</h1>
+<p class="lede">Multi-Temporal Political Development (MTPD): five layers of time, from deep structure to the campaign itself. Structure sets the range; choices inside the campaign set where a result lands in it. Pick an election, then click any factor to see what feeds it and what it feeds. The goal is to trace interactions, not to rank one cause above the others.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</header>
+
+<main class="band" style="padding-top:12px">
+<div class="row" id="paths"><b>Trace a pathway:</b></div>
+<div class="row" id="places"><b>Places:</b></div>
+<div class="grid">
+<div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-labelledby="figdesc"></svg></div>
+<p id="figdesc" class="sr">Diagram of five time layers, a rules column and the outcome. A full text version follows the diagram.</p>
+<div class="legend">
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2"/></svg> constrains or channels</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="2 4"/></svg> filtered by rules</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="10 5"/></svg> feeds back into the next cycle</span>
+<span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2" stroke-dasharray="8 3 2 3"/></svg> contested link</span>
+<span>Right-hand column: institutions at each time scale. Dashed box = formal rule; dotted box = informal institution</span>
+</div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+</main>
+
+<section class="band" style="background:var(--s5)">
+<h2>Cross-cutting lenses for this election</h2>
+<p class="small">Each lens runs through every layer. Ask it of any factor you click.</p>
+<div class="cards" id="lenses"></div>
+</section>
+
+
+<section class="band" id="calc">
+<h2>2028 Electoral College path calculator</h2>
+<p>Start from the 2024 result (Harris 226, Trump 312). Click a state to switch it. This is arithmetic, not a forecast: the 2028 tab's Scenarios A, B and C say which conditions would make a path plausible.</p>
+<div class="row" id="presets"><b>Paths:</b></div>
+<div class="tally" aria-live="polite"><div class="tbar"><div id="dbar" class="seg dseg"></div><div id="rbar" class="seg rseg"></div><div class="mark" title="270"></div></div>
+<p id="tallyTxt" class="big"></p><p id="tallyNote" class="small"></p></div>
+<div class="states" id="states"></div>
+<div class="row"><label class="chk"><input type="checkbox" id="neWta"> Nebraska switches to winner-take-all (all 5 votes to the statewide winner)</label></div>
+<p class="small">Nebraska and Maine award one vote per congressional district. In 2024 Harris won Nebraska's 2nd district and Trump won Maine's 2nd; both are in the 226 and 312. A 2025 bill to make Nebraska winner-take-all failed (Nebraska Legislature, Apr 8, 2025); the governor said he would keep trying for 2028. Check its status before you rely on it. Electoral votes use the 2020 census allocation, the same in 2024 and 2028.</p>
+</section>
+<section class="band" id="builder">
+<h2>Build your own chain (for IA #2, section 3d or 8b)</h2>
+<p>Turn on chain mode, then click three or more factors in the order you think they connect. Write the mechanism for each link. Copy the result into your outline and add your sources.</p>
+<div class="row"><button class="btn" id="chainBtn" aria-pressed="false">Chain mode: off</button><button class="btn" id="clearBtn">Clear chain</button><button class="btn" id="copyBtn">Copy</button><span class="small" id="copyMsg" role="status"></span></div>
+<textarea id="chain" aria-label="Your causal chain"></textarea>
+</section>
+
+
+<section class="band" id="sources" style="background:var(--s5)">
+<h2>Sources and dates</h2>
+<p class="small">Last checked: December 1, 2026. Version 3. Each number in this page comes from one of these sources; anything marked "check" is not yet verified against a primary source. Texas 2026 results stay unofficial until the state canvass (deadline Dec 7, 2026).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>What</th><th>Source</th><th>Date</th></tr></thead><tbody id="srcBody"></tbody></table></div>
+</section>
+<section class="band list" id="list" style="background:var(--s5)">
+<h2>Text version of this election</h2>
+<div id="listBody"></div>
+</section>
+
+<footer class="band small">
+<p>Built for POLS&amp;202, Dr. Hoon. Version 3, Dec 1, 2026. Naming: Scenarios A/B/C are 2028 outcomes in the MTPD framework; Paths are Electoral College arithmetic. Framework: MTPD Framework Core and the MTPD 2028 Presidential Analysis (course files). Figures come from the course deck's cited sources and the instructor's Florida/Texas reference; items marked "check" are not yet verified against a primary source. Native nations are sovereign polities: the sovereignty question in the lenses is a research prompt, not a finding.</p>
+</footer>
+
+<script>
+{
+const LAYERS=[
+ {id:'L5',name:'Process and contingency',plain:'the campaign',span:'weeks to months',student:'short term',ia:'short-term',fill:'--s5'},
+ {id:'L4',name:'Dynamic conditions',plain:'conditions',span:'about 4 years',student:'short term',ia:'short-term',fill:'--s4'},
+ {id:'L3',name:'Coalition dynamics',plain:'coalitions',span:'10 to 20 years',student:'medium term',ia:'structural',fill:'--s3'},
+ {id:'L2',name:'Ideational-structural',plain:'ideas and policy regimes',span:'about 50 years',student:'long term',ia:'structural',fill:'--s2'},
+ {id:'L1',name:'Material-structural',plain:'deep structure',span:'150 to 250 years',student:'long term',ia:'structural',fill:'--s1'}
+];
+const LN={};LAYERS.forEach(l=>LN[l.id]=l);
+const FLTX='Source: instructor\'s Florida and Texas reference (AP; Texas Secretary of State; Florida canvassing commission), as of Dec 1, 2026. Florida certified Nov 17; Texas unofficial until the Dec 7 state canvass.';
+const T={
+general:{label:'The framework',outcome:{t:'An election result',d:'Who won, where, and by how much. Every layer contributes; none acts alone.'},
+ nodes:[
+ {id:'g1',l:'L1',t:'Ethnoregional cultures',d:'Settlement history and settler-colonial foundations still shape political culture; ethnoregional groups persist across regime change. American Nations (Woodard) is one lens among several. Native nations are sovereign polities, not a demographic category.',ia:['6a','6b','8d']},
+ {id:'g2',l:'L2',t:'Deindustrialization and the trade consensus',d:'Decades of manufacturing job loss create receptivity to grievance politics, whatever the current policy.',ia:['2c','8a']},
+ {id:'g3',l:'L2',t:'Party sorting and polarization',d:'The parties pulled apart. Fewer voters split tickets, so national tides reach further down the ballot.',ia:['3d']},
+ {id:'g4',l:'L3',t:'Educational polarization',d:'College and non-college voters now sort into different parties.',ia:['1c','3b']},
+ {id:'g5',l:'L3',t:'Geographic sorting',d:'Metros, suburbs and small towns move apart.',ia:['6c']},
+ {id:'g6',l:'L3',t:'Group realignment',d:'Group loyalties shift over time. "Latino voters" is a constructed category: Miami Cuban, Phoenix Mexican-American and NYC Dominican voters differ by class, region and generation.',ia:['1c','3b']},
+ {id:'g7',l:'L4',t:'Prices and the economy',d:'How voters feel about their own costs.',ia:['3d','8b']},
+ {id:'g8',l:'L4',t:'Presidential approval',d:'The best single signal of a referendum on the party in power.',ia:['3a']},
+ {id:'g9',l:'L4',t:'Events and issue salience',d:'Wars, crises and court rulings change what voters care about.',ia:['4b']},
+ {id:'g10',l:'L5',t:'Candidates',d:'Candidate quality can move a race several points within the range structure allows (the framework estimates 3 to 7).',ia:['8c']},
+ {id:'g11',l:'L5',t:'Campaigns and turnout',d:'Ground game, money, message and who shows up.',ia:['3b']},
+ {id:'r1',l:'L1',k:'R',t:'Electoral College, Senate apportionment',d:'Constitutional compromises weight geography: a few states decide the presidency; small states weigh more in the Senate.',ia:['2b','7.2']},
+ {id:'r2',l:'L2',k:'R',t:'Filibuster, maps, court precedents',d:'Who draws the lines, and which rules courts allow, decide which House seats can swing.',ia:['7.4']},
+ {id:'r3',l:'L3',k:'R',t:'Primary rules',d:'Who can vote in primaries and in what order shapes which candidates reach November.',ia:['8c']},
+ {id:'r4',l:'L3',k:'I',t:'Party networks and endorsements',d:'Informal institution: donors, activists and endorsers who coordinate behind candidates.',ia:['8c']},
+ {id:'r5',l:'L4',k:'R',t:'Election calendar',d:'Midterms have smaller, different electorates than presidential years.',ia:['3a']},
+ {id:'r6',l:'L5',k:'R',t:'Voting laws, administration',d:'Registration, early voting and counting rules shape who votes and how fast results come in.',ia:['7.3']}
+ ],
+ links:[['g1','g5','c','Settlement patterns and regional culture shape where groups live and how places vote.'],['g2','g4','c','Job loss hit non-college regions hardest, feeding the education divide.'],['g3','g4','c','Sorted parties make education a party marker.'],['g2','g7','c','Long-run regional decline colors how voters read today\'s prices.'],['g5','r1','f','Geographic sorting meets a geography-weighted rule.'],['g4','r2','f','Coalitions are converted into seats by district lines.'],['g7','g8','a','Price pain lowers approval of the party in power.'],['g9','g8','x','Events can move approval, but how much is often contested.'],['g8','g10','c','Low approval affects who runs and who retires.'],['r3','g10','f','Primary rules and party networks filter who becomes the nominee.'],['r4','g10','f',''],['g10','g11','c','Candidates shape the campaign and its message.'],['g6','g11','c','Shifting group loyalties change turnout targets.'],['g8','r5','f','A referendum mood meets the calendar: midterm electorates punish the president\'s party.'],['g11','r6','f','Turnout operations work inside voting rules.'],['r1','OUT','f','Rules turn votes into offices.'],['r2','OUT','f',''],['r5','OUT','f',''],['r6','OUT','f',''],['OUT','r2','b','Winners draw the next maps and write the next rules.'],['OUT','g3','b','Policy made by winners becomes the next era\'s regime.']],
+ paths:[{n:'Grievance path',seq:['g2','g4','g5','r1','OUT'],s:'Long-run job loss feeds the education divide, which sorts places; the Electoral College then weights those places.'},{n:'Referendum path',seq:['g7','g8','r5','OUT'],s:'Prices lower approval; the midterm calendar turns that mood into seat losses for the president\'s party.'},{n:'Nomination path',seq:['g8','g10','g11','r6','OUT'],s:'Conditions shape who runs; primary rules and party networks filter nominees; turnout works inside voting rules.'},{n:'Feedback loop',seq:['OUT','r2','g4'],s:'Winners redraw lines and set rules that shape how the next coalitions translate into seats.'}],
+ places:[{n:'Pennsylvania (framework example)',on:['g2','g4','g6','g10','r1'],d:'The framework\'s worked example: a tipping-point state where deindustrialization, an education split between Philadelphia suburbs and small towns, and candidate quality meet the Electoral College. Check its figures before citing.'},{n:'Georgia (framework example)',on:['g1','g5','g6','r6'],d:'The framework\'s contrast case: Deep South culture, but metro Atlanta growth, in-migration and suburban change. Same layers, opposite trajectory to Pennsylvania.'}],
+ lenses:[['Power','Who can shape outcomes at each layer, and whose interests are served?'],['Institutional mediation','How do formal rules and informal institutions translate deep forces into seats and offices? Note that institutions sit at every layer.'],['Social construction','Who made the categories we use, like "working class" or "Latino voter", and what do they hide?'],['Sovereignty check','Where do tribal jurisdiction, treaty relations and voting access shape results (for example AK, AZ, NM, MT, SD)? Research first: no claims without sources.']]
+},
+y2024:{label:'2024',outcome:{t:'Trump 312 electoral votes',d:'Won all seven swing states. Look up the popular-vote margin and VAP vs. VEP turnout for IA #2, 1a–1b.'},
+ nodes:[
+ {id:'a1',l:'L1',t:'Regional cultures',d:'IA #2, 6a asks how Woodard reads 2024 by region. Treat it as one explanation to test.',ia:['6a']},
+ {id:'a2',l:'L2',t:'Deindustrialization',d:'The framework cites about 600,000 manufacturing jobs lost in Pennsylvania since 1970.',v:1,ia:['2c']},
+ {id:'a3',l:'L2',t:'Polarized parties',d:'Few persuadable voters; small shifts decide swing states.',ia:['1b']},
+ {id:'a4',l:'L3',t:'Education divide',d:'The framework cites a gap of about 43 points among white voters by education in 2024.',v:1,ia:['1c']},
+ {id:'a5',l:'L3',t:'Latino and young-voter shifts',d:'The framework asks why Latino voters shifted about 9 points toward Republicans. Confirm with Pew (IA #2, 1c).',v:1,ia:['1c']},
+ {id:'a6',l:'L4',t:'Post-pandemic prices',d:'Cost of living as the main complaint against the party in power.',ia:['1c','2c']},
+ {id:'a7',l:'L4',t:'Incumbent party approval',d:'The president\'s party carried the record into the election.',ia:['2c']},
+ {id:'a8',l:'L5',t:'Late candidate switch',d:'Biden withdrew in July 2024; Harris ran a short campaign.',ia:['8c']},
+ {id:'a9',l:'L5',t:'Campaign and turnout',d:'Which voters each side mobilized. Compare VAP and VEP (1a).',ia:['1a']},
+ {id:'ra',l:'L1',k:'R',t:'Electoral College',d:'A popular-vote margin becomes a 312-vote win when all swing states break one way.',ia:['1b','2b']},
+ {id:'rb',l:'L4',k:'R',t:'Presidential-year electorate',d:'Larger and different from a midterm electorate; low-propensity voters take part.',ia:['1a']}
+ ],
+ links:[['a2','a4','c','Job loss in non-college regions deepens the education divide.'],['a3','a4','c','Sorted parties make education a vote cue.'],['a6','a7','a','Price pain lowers approval of the party in power.'],['a7','a8','c','A weak record and the incumbent\'s standing led to the late switch.'],['a8','a9','c','A short campaign limits persuasion and organizing time.'],['a9','rb','f','Turnout operations meet a large, low-propensity electorate.'],['a4','ra','f','Education-sorted coalitions are weighted by state.'],['a5','ra','f','Sun Belt states turn on Latino and young voters.'],['a1','a5','c','Regional context changes what group labels mean.'],['rb','ra','f',''],['ra','OUT','f','Seven swing states decide 312.']],
+ paths:[{n:'Price referendum',seq:['a6','a7','a8','a9','rb','ra','OUT'],s:'Prices weigh on the incumbent party; a late switch has little time to change the range set by conditions.'},{n:'Coalition shift',seq:['a2','a4','a5','ra','OUT'],s:'Long-run changes in coalitions meet a state-weighted rule.'}],
+ places:[{n:'Pennsylvania',on:['a2','a4','ra'],d:'The tipping-point state in the framework: 19 electoral votes, about R+1.8 in 2024. Check before citing.'},{n:'Sun Belt (GA, AZ, NC, NV)',on:['a5','ra'],d:'Where group-level shifts mattered most. Use IA #2, 2c to compare 2016, 2020, 2024.'},{n:'Rust Belt (MI, WI)',on:['a2','a4','ra'],d:'Same coalition story as Pennsylvania. Which of the three moved most?'}],
+ lenses:[['Power','Which donors, parties and media outlets set the 2024 agenda?'],['Institutional mediation','How did the Electoral College magnify a modest popular-vote margin?'],['Social construction','Does "Latino voters" describe one group, or many?'],['Sovereignty check','How did tribal nations\' turnout matter in AZ and NV? Research first.']]
+},
+y2026:{label:'2026 midterms',outcome:{t:'Democratic wave: House 259–173, Senate 56–44',d:'Nine Senate flips; about 22 Democratic trifectas (NYT, Nov 22). Use the AP count on the day you cite it.'},
+ nodes:[
+ {id:'b1',l:'L1',t:'Regional cultures',d:'Woodard: "the Deep South is now a battleground region" (IA #2, 6b). One reading to test against other explanations.',ia:['6b']},
+ {id:'b2',l:'L2',t:'Polarized parties',d:'House party gap rose from 0.55 to 0.91 (DW-NOMINATE, 1949–2025). A condition, not a one-year cause.',ia:['3d']},
+ {id:'b3',l:'L2',t:'The 2008 crash and its long tail',d:'The framework dates the 2008 shock to the 50-year layer: it took 6 to 8 years to show up in elections.',ia:['3d']},
+ {id:'b4',l:'L3',t:'Sorting by place, education, age',d:'Who lives where, and who turns out in a midterm. In Texas, turnout rose in urban and border counties and dipped in some Republican-leaning suburbs.',ia:['3b']},
+ {id:'b5',l:'L4',t:'Trump approval under 40%',d:'Silver Bulletin average 38.4% (Nov 2); about 6 in 10 voters disapproved (AP Voter Poll).',ia:['3a']},
+ {id:'b6',l:'L4',t:'Gas prices and the Iran war',d:'Since the war began, gas prices and approval moved opposite ways (r = −0.70, p = 0.053). Correlation is not cause. Confirm the chart source.',v:1,ia:['3d']},
+ {id:'b7',l:'L5',t:'Early signals: 2025 races',d:'Democrats were already winning in 2025, before the war (Kondik). IA #2, 3c asks which signals held up.',ia:['3c']},
+ {id:'b8',l:'L5',t:'Candidates and strategy',d:'Candidate quality in each race. Texas: Paxton ran 2.7 points behind Abbott in Republican vote share and lost by 12 (unofficial).',ia:['3c','7.1']},
+ {id:'rb1',l:'L4',k:'R',t:'Midterm calendar and the loss rule',d:'Our rule: approval under 42% → Democrats +30 to +45. Result: about +45. Midterm electorates are smaller (the framework estimates about 120M vs. 160M in presidential years).',ia:['3a']},
+ {id:'rb2',l:'L2',k:'R',t:'Mid-decade maps and Callais',d:'New maps in TX, FL, NC, MO, OH and others met a national swing. Florida\'s map gained Republicans no seats; Texas\'s lost them one (IA #2, 7.4).',ia:['7.4']},
+ {id:'rb3',l:'L3',k:'R',t:'Primaries and party networks',d:'Formal rules plus informal coordination. In Texas, Paxton ousted Sen. Cornyn in the May 26 Republican runoff, then lost the general election.',ia:['3c','8c']}
+ ],
+ links:[['b2','b4','c','Sorted parties make the national tide reach every district.'],['b3','b4','c','A long tail of distrust shapes which groups drift.'],['b6','b5','x','Contested: the war may have lowered approval, or reflected a slide already under way.'],['b7','b5','c','Early wins showed approval was already falling before the war.'],['b5','rb1','f','A low-approval referendum meets the midterm calendar.'],['b4','rb1','f','The groups that turn out in midterms shape the electorate.'],['rb3','b8','f','Primary rules and party networks chose the nominees.'],['b8','rb2','f','Candidates compete inside the new lines.'],['b4','rb2','f','A wave can flip seats drawn at modest margins ("dummymander").'],['b1','b4','c','Regional culture shapes which places moved.'],['rb1','OUT','f','The rule predicted a gain of 30 to 45.'],['rb2','OUT','f','Maps set which seats were reachable.'],['OUT','rb2','b','New governors and legislatures shape 2030 maps and election rules.']],
+ paths:[{n:'Referendum',seq:['b5','rb1','OUT'],s:'Low approval plus the midterm calendar: the loss rule at work.'},{n:'Was it the war?',seq:['b6','b5','rb1','OUT'],s:'One reading: war and gas prices pushed approval down. Its rival: approval was already falling (follow "Early signals").'},{n:'Early signals',seq:['b7','b5','rb1','OUT'],s:'2025 wins came before the war, so the war cannot be the whole story.'},{n:'Maps meet a wave',seq:['b4','rb2','OUT'],s:'Mid-decade maps met the national swing. Florida\'s held its 20–8 line; Texas\'s backfired by one seat.'},{n:'Same wave, different floors',seq:['b5','rb1','rb3','b8','OUT'],s:'Florida and Texas started from the same 2024 margin and swung about 18 points from their 2022 governor races. Florida\'s higher 2022 floor held; in Texas a weak Senate nominee and a turnout shift pushed past the threshold.'},{n:'Feedback into 2028',seq:['OUT','rb2'],s:'Winners now shape rules and maps for 2028 and 2030 (IA #2, 7.3).'}],
+ places:[{n:'Texas',on:['b4','b5','b8','rb2','rb3'],d:'Trump won by 13.7 in 2024. 2026: Hinojosa (D) won governor by 7.1; Talarico (D) won Senate by 12.1; Democrats won every other statewide executive office and the Texas House; U.S. House 24 R–14 D (the map aimed for 30–8); the Republican trifecta that stood since 2003 is broken. 2022 governor: R+10.9. '+FLTX},{n:'Florida',on:['b5','rb2','b1'],d:'Trump won by 13.1 in 2024. 2026: Donalds (R) won governor by 1.3; Moody (R) won the Senate special by 2.9; U.S. House stayed 20–8 (the map aimed for 24–4); Democrats broke the Republican supermajority in the Florida House; the Republican trifecta held. 2022 governor: R+19.4, a much higher floor. '+FLTX},{n:'Trump-won districts',on:['b4','rb2','b5'],d:'Democrats won 52 of the 234 districts Trump carried in 2024 (NYT).'},{n:'Rust Belt (PA, WI, MI)',on:['b4','b5'],d:'The deck lists new Democratic trifectas here. Check each chamber before citing.'},{n:'Deep South (MS, SC)',on:['b1','b4'],d:'Senate flips read from the NYT map; Woodard calls it a new battleground. Check each result.'},{n:'Maine\'s 2nd',on:['b8'],d:'A Republican gain (LePage). Candidate effects can run against a national tide.'}],
+ lenses:[['Power','Which groups were mobilized, and which demobilized?'],['Institutional mediation','How did new maps, primaries and the midterm calendar shape seat counts?'],['Social construction','How did "affordability" become the frame for the year? Did "Hispanic voters" move as one group in Miami-Dade and the Rio Grande Valley?'],['Sovereignty check','Did tribal nations\' votes matter in the AK, KS or SD races? Research first.']]
+},
+y2028:{label:'2028 (conditional)',outcome:{t:'Not yet decided',d:'Scenarios only. Every link here is an "if".'},
+ nodes:[
+ {id:'c1',l:'L2',t:'Same deep layers',d:'Structure barely changes in two years: polarization, sorting and regional cultures carry over.',ia:['8b']},
+ {id:'c2',l:'L3',t:'Will the 2026 coalition hold?',d:'A presidential electorate is larger and different. 52 Democrats sit in Trump-won districts.',ia:['8a','8b']},
+ {id:'c3',l:'L3',t:'Young and Latino voters',d:'A 2027 signpost to watch in polling.',ia:['8b','8c']},
+ {id:'c4',l:'L4',t:'Approval, prices and the war',d:'2027 signposts: Trump\'s approval, gas prices, whether the war ends. 2028 also brings an evaluable four-year record: "Are you better off?"',ia:['8b']},
+ {id:'c5',l:'L5',t:'Nominees',d:'Named after the midterms (no one has declared). Republicans: Vance, Rubio, DeSantis, Cruz, Kemp (Inquirer, Just the News, Nov 8). Democrats: Newsom, Buttigieg, Ocasio-Cortez, Ossoff, Kelly (TNND, Nov 2026).',ia:['8c']},
+ {id:'c6',l:'L4',t:'How new Democratic governors govern',d:'A 2027 signpost: Texas now has a Democratic governor and Texas House (unofficial until Dec 7).',ia:['7.3','8b']},
+ {id:'rc1',l:'L2',k:'R',t:'22nd Amendment',d:'Trump cannot run: the first race since 2012 without him on the ballot.',ia:['8c']},
+ {id:'rc2',l:'L1',k:'R',t:'Electoral College math',d:'Democrats: Harris states + PA, MI, WI = exactly 270 (counting Nebraska\'s 2nd district). Republicans: 312 in 2024, a cushion of 42; MN, NH and VA would add 27. Try the path calculator below.',ia:['2d']},
+ {id:'rc3',l:'L1',k:'R',t:'Senate map',d:'35 seats; Republicans defend 19 and need a net gain of 6 or 7.',ia:['7.2']},
+ {id:'rc4',l:'L3',k:'R',t:'Primary calendars',d:'Primary order shapes the nominee (Democrats: South Carolina first; Republicans: Iowa first, per the deck).',ia:['8c']},
+ {id:'rc5',l:'L5',k:'I',t:'Trump\'s endorsement',d:'Informal institution: whether and whom Trump endorses may shape the Republican field.',ia:['8c']},
+ {id:'rc6',l:'L4',k:'R',t:'Presidential-year electorate',d:'About 160M voters vs. about 120M in a midterm (framework estimate). Low-propensity voters return.',ia:['8b']}
+ ],
+ links:[['c1','c2','c','Deep structure sets how far any coalition can move.'],['c4','c2','a','If prices fall and the war ends, the 2026 coalition is harder to hold.'],['c3','c2','c','Group shifts decide whether 2026 was a turn or a blip.'],['c6','c4','c','How new governors perform becomes evidence for or against each party.'],['rc1','c5','c','No Trump on the ballot opens both nominations.'],['rc4','c5','f','The calendar shapes which nominee survives.'],['rc5','c5','f','An endorsement can consolidate a field.'],['c5','c2','x','A nominee can widen or narrow the coalition: contested.'],['rc6','c2','f','A larger electorate tests whether the midterm coalition transfers.'],['c2','rc2','f','Coalitions meet the electoral map.'],['c2','rc3','f','Coalitions meet the Senate map.'],['rc2','OUT','f',''],['rc3','OUT','f','']],
+ paths:[{n:'A: Democratic victory',seq:['c4','c2','rc2','OUT'],s:'Framework scenario A (judgment odds set Jan 2026: 45%). Pathway: hold MI, WI, PA (44) and add GA, NC or AZ.',trig:[['2026 Democratic wave of 25+ seats','met (about +45)'],['Trump approval under 45%','met (under 40% in Nov 2026)'],['Economy neutral or negative','open: watch 2027'],['Abortion or democracy salient','open: watch 2027']]},{n:'B: Republican victory',seq:['c4','c3','c2','rc2','OUT'],s:'Framework scenario B (judgment odds: 40%). Pathway: hold the 2024 states, possibly add MN, NH, VA.',trig:[['Republicans hold the House loss under 20 seats','not met'],['Economy perceived as improving','open: watch 2027'],['2024 coalition consolidates','open: young and Latino polling']]},{n:'C: Razor-thin',seq:['rc6','c2','rc2','OUT'],s:'Framework scenario C (judgment odds: 15%). Decided by 10,000 to 50,000 votes in one state, as in 2000 and 2020.',trig:[['Mixed 2026 results','not met'],['Economy neutral','open'],['Strong candidates on both sides','open']]},{n:'Nominee effect',seq:['rc1','c5','c2','OUT'],s:'Without Trump on the ballot, the nominee may matter more than in 2020 or 2024.'}],
+ places:[{n:'Rust Belt (PA, MI, WI)',on:['c2','rc2'],d:'The Democrats\' exact-270 path runs here.'},{n:'Sun Belt (GA, AZ, NC, NV)',on:['c3','rc2'],d:'49 electoral votes: the Republican cushion lives here.'},{n:'Texas',on:['c6','c2','rc3'],d:'A Democratic governor and Texas House from 2027 (unofficial). Does a statewide midterm win carry into a presidential year? No Texas Senate race in 2028.'},{n:'Senate targets',on:['rc3','c2'],d:'Republicans defend 19 of 35 seats, five in states Democrats won in 2026 (AK, IA, KS, NC, SC).'}],
+ lenses:[['Power','Who decides the nominees: voters, donors, Trump\'s endorsement?'],['Institutional mediation','How do the 22nd Amendment, primary calendars and the Electoral College shape choices?'],['Social construction','How will each party define "the working class" in 2028?'],['Sovereignty check','Where could tribal nations\' votes decide a 2028 Senate race? Research first.']]
+}
+};
+const ORDER=['general','y2024','y2026','y2028'];
+let cur='general',sel=null,hiSet=new Set(),hiEdges=new Set(),chainOn=false,chain=[];
+try{const h=location.hash.slice(1);if(ORDER.includes(h))cur=h;}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function nodeOf(id){const d=T[cur];if(id==='OUT')return{id:'OUT',l:'O',t:d.outcome.t,d:d.outcome.d,ia:[]};return d.nodes.find(n=>n.id===id);}
+function wrap(t,max,ml){ml=ml||3;const w=t.split(' '),out=[];let line='';for(const x of w){if((line+' '+x).trim().length>max&&line){out.push(line);line=x}else line=(line+' '+x).trim()}if(line)out.push(line);return out.slice(0,ml);}
+let pos={};
+function draw(){
+ const s=$('svg'),W=s.clientWidth,H=s.clientHeight,d=T[cur];if(!W)return;
+ const narrow=W<640,gut=narrow?0:138,top=8,bh=(H-top-8)/5;
+ const xR0=W*(narrow?.55:.66),xO0=W*(narrow?.80:.855);
+ let g='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>';
+ LAYERS.forEach((L,i)=>{const y=top+i*bh;g+=`<rect x="0" y="${y}" width="${xR0-6}" height="${bh}" fill="var(${L.fill})"/>`;if(!narrow)g+=`<text x="10" y="${y+20}" font-size="12.5" font-weight="800">${esc(L.name)}</text><text x="10" y="${y+36}" font-size="12" style="fill:var(--muted)">${esc(L.span)}</text><text x="10" y="${y+51}" font-size="12" style="fill:var(--muted)">class: ${esc(L.student)}</text>`;else g+=`<text x="6" y="${y+14}" font-size="11" font-weight="800">${esc(L.name)}</text>`;});
+ if(!narrow)g+=`<text x="${xR0-12}" y="${top+14}" font-size="11" text-anchor="end" style="fill:var(--muted)">more room for choice ↑</text><text x="${xR0-12}" y="${H-12}" font-size="11" text-anchor="end" style="fill:var(--muted)">stronger constraint ↓</text>`;
+ g+=`<rect x="${xR0}" y="0" width="${xO0-xR0-6}" height="${H}" fill="var(--rule)"/>`;
+ pos={};const nw=narrow?Math.min(118,(xR0-12)/2.2):Math.min(170,(xR0-gut-20)/3.1),nh=narrow?62:60;
+ LAYERS.forEach((L,i)=>{const ns=d.nodes.filter(n=>n.l===L.id&&!n.k);const span=xR0-gut-16;ns.forEach((n,k)=>{const cx=gut+8+span*(k+.5)/ns.length;const cy=top+i*bh+bh/2+(narrow?6:4);pos[n.id]={x:cx,y:cy,w:Math.min(nw,span/ns.length-10),h:nh};});});
+ LAYERS.forEach((Ly,i)=>{const rs=d.nodes.filter(n=>n.k&&n.l===Ly.id);rs.forEach((n,k)=>{const sub=(bh-8)/rs.length;pos[n.id]={x:(xR0+xO0-6)/2,y:top+i*bh+4+sub*(k+.5),w:xO0-xR0-16,h:Math.min(sub-8,narrow?70:62)};});});
+ pos.OUT={x:(xO0+W)/2,y:H/2,w:W-xO0-12,h:Math.min(260,H*.45)};
+ d.links.forEach((L,i)=>{const a=pos[L[0]],b=pos[L[1]];if(!a||!b)return;const on=hiEdges.has(i),dim=(hiEdges.size&&!on);const dash=L[2]==='f'?'2 4':L[2]==='b'?'10 5':L[2]==='x'?'8 3 2 3':'';
+  const back=L[2]==='b';
+  const clip=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y;if(!dx&&!dy)return{x:p.x,y:p.y};const tx=dx?(p.w/2)/Math.abs(dx):1e9,ty=dy?(p.h/2)/Math.abs(dy):1e9,t=Math.min(tx,ty);return{x:p.x+dx*t,y:p.y+dy*t};};
+  const A=clip(a,b),B=clip(b,a);const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,off=(Math.abs(A.y-B.y)<4)?-18:0;
+  const path=back?`M${a.x},${a.y+a.h/2}C${a.x},${H-4} ${b.x},${H-4} ${b.x},${b.y+b.h/2}`:`M${A.x},${A.y}Q${mx},${my+off} ${B.x},${B.y}`;
+  g+=`<path class="edge${on?' on':''}${dim?' dim':''}" d="${path}" ${dash?`stroke-dasharray="${dash}"`:''} marker-end="url(#${on?'arA':'ar'})"/>`;});
+ const allN=[...d.nodes,{id:'OUT',l:'O',t:d.outcome.t}];
+ allN.forEach(n=>{const p=pos[n.id];if(!p)return;const on=hiSet.has(n.id)||sel===n.id,dim=hiSet.size&&!hiSet.has(n.id)&&sel!==n.id;const fs=narrow?(n.id==='OUT'?12:10.5):(n.id==='OUT'?15:13);const lines=wrap(n.t+(n.k==='I'?' (informal)':''),Math.max(8,Math.floor((p.w-10)/(fs*.56))),Math.max(2,Math.floor((p.h-6)/(fs*1.2))));
+  const cls='node'+(n.k==='R'?' rule':'')+(n.k==='I'?' rule informal':'')+(on?' on':'')+(dim?' dim':'');
+  g+=`<g class="${cls}" tabindex="0" role="button" data-id="${n.id}" aria-label="${esc(n.t)}"><rect x="${p.x-p.w/2}" y="${p.y-p.h/2}" width="${p.w}" height="${p.h}" rx="8" ${n.id==='OUT'?'style="fill:var(--ink)"':''}/>`;
+  lines.forEach((ln,k)=>{g+=`<text x="${p.x}" y="${p.y+(k-(lines.length-1)/2)*(fs*1.2)+fs*.35}" font-size="${fs}" font-weight="${n.id==='OUT'?800:600}" text-anchor="middle" ${n.id==='OUT'?'style="fill:var(--bg)"':''}>${esc(ln)}</text>`;});
+    if(n.v)g+=`<text x="${p.x+p.w/2}" y="${p.y-p.h/2-4}" font-size="11" font-weight="600" text-anchor="end" style="fill:var(--acc)">check</text>`;
+  g+='</g>';});
+ s.innerHTML=g;
+ s.querySelectorAll('.node').forEach(el=>{el.addEventListener('click',()=>pick(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(el.dataset.id)}});});
+}
+const TY={c:'constrains or channels',a:'amplifies',f:'is filtered by',b:'feeds back into',x:'contested link to'};
+function panelFor(id){const d=T[cur],n=nodeOf(id);if(!n)return;
+ const LL=LN[n.l];const L=n.l==='O'?'Outcome':n.k?`${n.k==='I'?'Informal institution':'Formal rule'} at the ${LL.name} time scale (${LL.span}) · IA #2 3d: institutional`:`${LL.name} (${LL.plain}) · ${LL.span} · class: ${LL.student} · IA #2 3d: ${LL.ia}`;
+ const ins=d.links.filter(x=>x[1]===id),outs=d.links.filter(x=>x[0]===id);
+ const li=(arr,k)=>arr.map(x=>{const o=nodeOf(x[k]);return `<li><b>${esc(o?o.t:x[k])}</b>${x[3]?': '+esc(x[3]):''}${x[2]==='x'?' <span class="tag verify">contested</span>':''}</li>`}).join('');
+ $('panel').innerHTML=`<h2>${esc(n.t)}</h2><p class="small">${esc(L)}</p><p>${esc(n.d)}</p>${n.v?'<p><span class="tag verify">check against a primary source before citing</span></p>':''}${(n.ia||[]).length?'<p>'+n.ia.map(x=>`<span class="tag">IA #2: ${esc(x)}</span>`).join('')+'</p>':''}${ins.length?`<h3>What feeds it</h3><ul>${li(ins,0)}</ul>`:''}${outs.length?`<h3>What it feeds</h3><ul>${li(outs,1)}</ul>`:''}<p class="small">Ask: if this factor were absent, would the others still produce the same result?</p>`;}
+function intro(){const d=T[cur];$('panel').innerHTML=`<h2>${esc(d.label)}</h2><p><b>Outcome:</b> ${esc(d.outcome.t)}. ${esc(d.outcome.d)}</p><p>Click a factor, or trace a pathway above. Each pathway is one argument; the others are its rivals. A strong answer shows how they combine.</p><p class="small">Longer layers set stronger constraints; shorter layers leave more room for choice. Structure sets the range; the campaign sets where the result lands in it. Institutions (dashed boxes, right) sit at every time scale; dotted boxes are informal institutions.</p><p class="small">Vocabulary: class "long term" = material-structural and ideational-structural layers; "medium term" = coalition dynamics; "short term" = dynamic conditions and process. IA #2 3d: structural = the three lower layers; short-term = the two upper layers; institutional = the right-hand column.</p>`;}
+function pick(id){if(chainOn){chain.push(id);writeChain();}sel=id;hiSet=new Set([id]);hiEdges=new Set();T[cur].links.forEach((L,i)=>{if(L[0]===id||L[1]===id){hiEdges.add(i);hiSet.add(L[0]);hiSet.add(L[1]);}});draw();panelFor(id);}
+function trace(p,btn){sel=null;hiSet=new Set(p.seq);hiEdges=new Set();T[cur].links.forEach((L,i)=>{for(let k=0;k<p.seq.length-1;k++)if(L[0]===p.seq[k]&&L[1]===p.seq[k+1])hiEdges.add(i);});draw();document.querySelectorAll('#paths .chip,#places .chip').forEach(b=>b.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');
+ $('panel').innerHTML=`<h2>${esc(p.n)}</h2><p>${esc(p.s)}</p><ol>${p.seq.map(i=>`<li>${esc(nodeOf(i).t)}</li>`).join('')}</ol>${p.trig?`<h3>Triggers, status as of Dec 1, 2026</h3><ul>${p.trig.map(t=>`<li>${esc(t[0])}: <b>${esc(t[1])}</b></li>`).join('')}</ul><p class="small">Odds were set by judgment in January 2026, not by a model. Scenarios are structured uncertainty, not predictions.</p>`:''}<p class="small">Now pick a rival pathway. Where do the two agree, and what evidence would decide between them?</p>`;}
+function place(p,btn){sel=null;hiSet=new Set([...p.on,'OUT']);hiEdges=new Set();draw();document.querySelectorAll('#paths .chip,#places .chip').forEach(b=>b.setAttribute('aria-pressed','false'));btn.setAttribute('aria-pressed','true');$('panel').innerHTML=`<h2>${esc(p.n)}</h2><p>${esc(p.d)}</p><p class="small">Same layers, different place: which factors light up here, and which stay dark?</p>`;}
+function writeChain(){const parts=chain.map(i=>{const n=nodeOf(i);return n?n.t:i});let t=parts.join(' → ');t+='\n\nMechanism for each link (your words):\n'+parts.slice(0,-1).map((p,k)=>`${k+1}. ${p} → ${parts[k+1]}: ___ (source, date)`).join('\n');$('chain').value=t;}
+function render(){const d=T[cur];sel=null;hiSet=new Set();hiEdges=new Set();
+ $('tabs').innerHTML=ORDER.map(k=>`<button class="tab" role="tab" aria-selected="${k===cur}" data-k="${k}">${esc(T[k].label)}</button>`).join('');
+ $('tabs').querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.k;try{location.hash=cur}catch(e){}render();}));
+ $('paths').innerHTML='<b>Trace a pathway:</b>'+d.paths.map((p,i)=>`<button class="chip" aria-pressed="false" data-i="${i}">${esc(p.n)}</button>`).join('');
+ $('paths').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>trace(d.paths[+b.dataset.i],b)));
+ $('places').innerHTML='<b>Places:</b>'+d.places.map((p,i)=>`<button class="chip" aria-pressed="false" data-i="${i}">${esc(p.n)}</button>`).join('');
+ $('places').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>place(d.places[+b.dataset.i],b)));
+ $('lenses').innerHTML=d.lenses.map(l=>`<div class="card"><h3 style="margin-top:0">${esc(l[0])}</h3><p style="margin:0">${esc(l[1])}</p></div>`).join('');
+ $('listBody').innerHTML=`<p><b>Outcome:</b> ${esc(d.outcome.t)}. ${esc(d.outcome.d)}</p>`+LAYERS.map(L=>{const ns=d.nodes.filter(n=>n.l===L.id&&!n.k);return ns.length?`<div class="lay"><h3 style="margin:2px 0">${esc(L.name)}: ${esc(L.plain)} (${esc(L.span)}; class: ${esc(L.student)})</h3><ul>${ns.map(n=>`<li><b>${esc(n.t)}:</b> ${esc(n.d)}</li>`).join('')}</ul></div>`:''}).join('')+`<div class="lay"><h3 style="margin:2px 0">Institutions (formal rules and informal institutions)</h3><ul>${d.nodes.filter(n=>n.k).map(n=>`<li><b>${esc(n.t)}</b> (${n.k==='I'?'informal':'formal'}; ${esc(LN[n.l].span)}): ${esc(n.d)}</li>`).join('')}</ul></div><h3>Links</h3><div class="scroll"><table><thead><tr><th>From</th><th>Link</th><th>To</th><th>Mechanism</th></tr></thead><tbody>${d.links.map(L=>`<tr><td>${esc(nodeOf(L[0]).t)}</td><td>${TY[L[2]]}</td><td>${esc(nodeOf(L[1]).t)}</td><td>${esc(L[3]||'')}</td></tr>`).join('')}</tbody></table></div>`;
+ intro();draw();}
+$('chainBtn').addEventListener('click',e=>{chainOn=!chainOn;e.target.setAttribute('aria-pressed',chainOn);e.target.textContent='Chain mode: '+(chainOn?'on (click factors)':'off');});
+$('clearBtn').addEventListener('click',()=>{chain=[];$('chain').value='';});
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('chain').value);$('copyMsg').textContent='Copied.';}catch(e){$('chain').select();$('copyMsg').textContent='Select all and copy by hand.';}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ORDER.includes(h)&&h!==cur){cur=h;render();}});
+
+const EV=[['PA','Pennsylvania',19,'R'],['MI','Michigan',15,'R'],['WI','Wisconsin',10,'R'],['GA','Georgia',16,'R'],['AZ','Arizona',11,'R'],['NC','North Carolina',16,'R'],['NV','Nevada',6,'R'],['NE2','Nebraska 2nd district',1,'D'],['ME2','Maine 2nd district',1,'R'],['MN','Minnesota',10,'D'],['NH','New Hampshire',4,'D'],['VA','Virginia',13,'D']];
+const PRE=[['2024 result',{}],['D Path 1: Blue Wall',{PA:'D',MI:'D',WI:'D'}],['D Path 2: Sun Belt',{GA:'D',AZ:'D',NC:'D',NV:'D'}],['D Path 3: Bridge',{PA:'D',GA:'D',NC:'D'}],['Tie: D flips GA, AZ, NC',{GA:'D',AZ:'D',NC:'D'}],['R Path: expand (MN, NH, VA)',{MN:'R',NH:'R',VA:'R'}],['Blue Wall if Nebraska goes winner-take-all',{PA:'D',MI:'D',WI:'D'},1]];
+let cs={};
+function base(){cs={};EV.forEach(e=>cs[e[0]]=e[3]);}
+function tally(){let d=226;EV.forEach(e=>{const now=($('neWta').checked&&e[0]==='NE2')?'R':cs[e[0]];if(now!==e[3])d+=(now==='D'?e[2]:-e[2]);});return [d,538-d];}
+function drawCalc(){const ne=$('neWta').checked;const [d,r]=tally();
+ $('dbar').style.width=(d/538*100)+'%';
+ $('states').innerHTML=EV.map(e=>{const p=(ne&&e[0]==='NE2')?'R':cs[e[0]];const ch=p!==e[3];return `<button class="st" data-k="${e[0]}" data-p="${p}" ${ne&&e[0]==='NE2'?'disabled':''} aria-pressed="${ch}">${esc(e[1])} ${e[2]}<small>${p==='D'?'Democratic':'Republican'}${ch?' (switched)':''}${ne&&e[0]==='NE2'?' · locked by winner-take-all':''}</small></button>`}).join('');
+ $('states').querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;cs[k]=cs[k]==='D'?'R':'D';drawCalc();}));
+ $('tallyTxt').textContent=d>=270?`Democrats ${d} · Republicans ${r}: Democrats win`:r>=270?`Republicans ${r} · Democrats ${d}: Republicans win`:`Tie ${d}–${r}`;
+ $('tallyNote').textContent=d===269?'At 269–269 no one has a majority. The House elected in 2028 chooses the president, one vote per state delegation (12th Amendment).':d===270?'Exactly 270: no room for a single lost vote, including Nebraska\'s 2nd district.':d>=270?`Margin over 270: ${d-270}.`:`Republican margin over 270: ${r-270}.`;}
+$('presets').innerHTML='<b>Paths:</b>'+PRE.map((p,i)=>`<button class="chip" aria-pressed="false" data-i="${i}">${esc(p[0])}</button>`).join('');
+$('presets').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{const p=PRE[+b.dataset.i];base();Object.assign(cs,p[1]);$('neWta').checked=!!p[2];$('presets').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');drawCalc();}));
+$('neWta').addEventListener('change',drawCalc);
+base();drawCalc();
+const SRC=[
+['2026 House and Senate results','AP 2026 election results; NYT (Nov 22, 2026) for trifectas and Trump-won districts','AP as of Nov 25, 2026','https://apnews.com/projects/elections-2026'],
+['Trump approval before the 2026 election','Silver Bulletin approval average; AP Voter Poll','Nov 2, 2026',''],
+['Party polarization, 1949–2025','Voteview DW-NOMINATE','2025','https://voteview.com'],
+['Early 2025 signals','Kyle Kondik, Sabato\'s Crystal Ball (UVA Center for Politics)','2025–26','https://centerforpolitics.org/crystalball/'],
+['Florida 2026 results','AP Florida results (certified Nov 17, 2026); Florida canvassing commission','Dec 1, 2026','https://apnews.com/projects/elections-2026/florida-governor-results/'],
+['Texas 2026 results (unofficial)','Texas Secretary of State; AP Texas results','TX SOS Nov 4; AP Nov 16, 2026','https://electionresults.sos.state.tx.us/results.html'],
+['Mid-decade maps and their results','Texas Tribune (Nov 19, 2026); WLRN (Apr 29, 2026); Votebeat (Nov 20, 2026)','Nov 2026','https://www.votebeat.org/national/2026/11/20/redistricting-gerrymandering-dummymander-2026-house-election/'],
+['2024 electoral votes (226 / 312) and 2020 allocation','National Archives, Electoral College','2024 results','https://www.archives.gov/electoral-college'],
+['Nebraska winner-take-all bill','Nebraska Legislature, Unicameral Update','Apr 8, 2025','https://update.legislature.ne.gov/?p=38396'],
+['Republicans named for 2028','Philadelphia Inquirer; Just the News','Nov 8, 2026',''],
+['Democrats named for 2028','TNND / WJLA','Nov 2026',''],
+['Framework, scenarios A/B/C and judgment odds','MTPD Framework Core and MTPD 2028 Presidential Analysis (course files, Dr. Hoon)','Jan 2026; v2 draft Dec 1, 2026',''],
+['Regional cultures','Colin Woodard, American Nations, and his 2024 and 2026 articles (IA #2, section 6)','2011; 2024–26','']];
+$('srcBody').innerHTML=SRC.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[3]?`<a href="${esc(r[3])}">${esc(r[1])}</a>`:esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+const ro=new ResizeObserver(()=>draw());ro.observe($('svg'));
+render();
+}
+</script>
+</body>
+</html>
