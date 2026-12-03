@@ -47,6 +47,13 @@ For each update: change the number, change its source and date in both the page'
 - v2 (Dec 1, 2026): framework layer names; institutions at each time scale; Scenarios A/B/C; Florida and Texas.
 - v1 (Dec 1, 2026): first release.
 
+## v3.12 (Dec 3, 2026)
+- Fixes from review: Republican-view headline now says what Republicans hold and what they lost; House arithmetic reconciled in both 2026 views (R net -47, D net +44, 3 uncalled); Ohio's 2026 Senate winner is up again in 2028 (special election), not 2032; "52 of 234" now reads "Democrats now hold" (held plus flipped).
+- Senate arithmetic: five Trump-state targets cannot reach a net gain of 6; Republican paths now add NH or CO, and the "Democratic president, Republican Senate" outcome needs a net +7 (Democratic vice president breaks ties).
+- Primaries coded as a formal rule in both 2026 views; "Money did not decide it" retitled "Money and outside spending"; "Mid-decade maps backfired" retitled "mixed results" (AL, LA, TN seat effects not yet counted).
+- Democratic view adds three paths matching the Republican view: Where the wave reached, Where Democrats fell short, Holding the gains. Referendum, Was it the war? and Early signals gain "Reversed if".
+- Paths now separate "Questions to ask" from "Helps if (watch in 2027)"; 2026 paths link to their match in the other 2026 view.
+
 ## v3.11 (Dec 3, 2026)
 - New tab "2026: Republican view": losses by arena (House by rating band, Senate flips, governors), what held, rival readings (referendum vs coalition slippage), and the way back (+45 House, +6/7 Senate). Loss lists are unofficial and marked to check against AP.
 - Renamed the 2026 tab "2026: Democratic view"; each 2026 view links to the other.
