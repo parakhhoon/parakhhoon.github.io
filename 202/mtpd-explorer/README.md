@@ -65,3 +65,8 @@ For each update: change the number, change its source and date in both the page'
 - Renamed the 2026 tab "2026: Democratic view"; each 2026 view links to the other.
 - Pointer on non-2028 tabs to both parties' pathways.
 - Added control outcome "Democratic president, Republican Senate" (now five control paths).
+
+## v3.14 (Dec 3, 2026)
+- No mid-word breaks in diagram labels ("Republica-ns"): words are never split; the label font shrinks to fit, and the Republican-view outcome title is shortened so phone labels stay at 12px or more.
+- Dimmed (unselected) factors raised from 28% to 50% opacity so they stay readable in dark mode.
+- Both 2026 views add "Test the readings (no side needed)": what evidence each reading predicts (referendum, coalition shift, maps, candidates), for students who do not identify with either party. The intro says students need not take a side.
