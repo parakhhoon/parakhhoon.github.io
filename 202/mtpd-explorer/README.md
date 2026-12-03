@@ -47,6 +47,12 @@ For each update: change the number, change its source and date in both the page'
 - v2 (Dec 1, 2026): framework layer names; institutions at each time scale; Scenarios A/B/C; Florida and Texas.
 - v1 (Dec 1, 2026): first release.
 
+## v3.13 (Dec 3, 2026)
+- Primaries coded informal (dotted) in both 2026 views, matching the class infographic (slide 2). Reverses the v3.12 change.
+- 2026 path chips grouped and ordered the same way in both views: What happened, Why, What next, Compare.
+- Republican-view chips drop the doubled "Why:" prefix.
+- Sources stamp updated (was "Version 3.10, Dec 2").
+
 ## v3.12 (Dec 3, 2026)
 - Fixes from review: Republican-view headline now says what Republicans hold and what they lost; House arithmetic reconciled in both 2026 views (R net -47, D net +44, 3 uncalled); Ohio's 2026 Senate winner is up again in 2028 (special election), not 2032; "52 of 234" now reads "Democrats now hold" (held plus flipped).
 - Senate arithmetic: five Trump-state targets cannot reach a net gain of 6; Republican paths now add NH or CO, and the "Democratic president, Republican Senate" outcome needs a net +7 (Democratic vice president breaks ties).
