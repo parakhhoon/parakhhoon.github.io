@@ -4,7 +4,7 @@ Interactive teaching tool for POLS&202 (Dr. Parakh Hoon, South Puget Sound Commu
 Shows how five layers of time (Multi-Temporal Political Development) and the institutions at each layer combine to produce an election result, for 2024, 2026 and 2028 (conditional), plus a 2028 Electoral College path calculator.
 
 - **Live page:** https://parakhhoon.github.io/202/mtpd-explorer/
-- **Version:** 3.9 · last checked December 2, 2026
+- **Version:** 3.10 · last checked December 2, 2026
 - **Not a forecast.** Scenarios A/B/C come from the MTPD framework with odds set by judgment (January 2026). Paths are Electoral College arithmetic.
 
 ## Sources
@@ -38,6 +38,7 @@ Update the page, the "Last checked" line and this README when any of these happe
 For each update: change the number, change its source and date in both the page's Sources table and this README, bump the version, and write one line in the log below. GitHub history keeps every earlier version.
 
 ## Version log
+- v3.10 (Dec 2, 2026): 2028 tab adds four control outcomes (unified D; D president + R House; R president + D Senate; unified R), each with what each arena needs, helps-if and reversed-if. House seat math in both House pathways (D can lose 41 of 259; R need a net gain of about 45). 2026 tab adds a Republican reading, "The floor that held." Callais facts corrected: AL, LA, TN redrew for 2026; GA says 2028; SC possible. Sources: Ohio 2026 (Acton, Brown); NCSL redistricting; Colorado (Bennet stays in Senate). Signposts are tracked quarterly in the course tracker (instructor doc).
 - v3.9 (Dec 2, 2026): balanced 2028 tab. Matched Democratic and Republican pathways for President, Senate, House and candidate fit, each with seats and states, "helps if" conditions to watch in 2027, and a "reversed if" line. Scenario A/B/C conditions rewritten to look forward (2026 results marked as background). New factors: House battleground, candidate fit, maps after Callais. New places: MN, NH, VA (Republican reach); House battleground. Sources: Callais; 2028 Senate map.
 - v3.3–v3.8 (Dec 2, 2026): forecast tests, 2028 names, Texas vs. Florida pathway, chain builder and IA #2 table (see GitHub history).
 - v3.2 (Dec 2, 2026): sovereignty lens reframed as "sovereignty and turnout" (tribal nations as governments; citizens as voters). Added CIRCLE youth turnout, AARC/BSP Native voter poll via Brookings, Brennan Center tribal-land turnout gap, AZ-2 result, Cook Nov 9 House analysis.
