@@ -46,3 +46,9 @@ For each update: change the number, change its source and date in both the page'
 - v3 (Dec 1, 2026): path calculator with Nebraska/Maine districts and a winner-take-all switch; Sources and dates section.
 - v2 (Dec 1, 2026): framework layer names; institutions at each time scale; Scenarios A/B/C; Florida and Texas.
 - v1 (Dec 1, 2026): first release.
+
+## v3.11 (Dec 3, 2026)
+- New tab "2026: Republican view": losses by arena (House by rating band, Senate flips, governors), what held, rival readings (referendum vs coalition slippage), and the way back (+45 House, +6/7 Senate). Loss lists are unofficial and marked to check against AP.
+- Renamed the 2026 tab "2026: Democratic view"; each 2026 view links to the other.
+- Pointer on non-2028 tabs to both parties' pathways.
+- Added control outcome "Democratic president, Republican Senate" (now five control paths).
