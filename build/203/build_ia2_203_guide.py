@@ -1,5 +1,7 @@
 """Build the POLS&203 IA #2 Student Guide from one template.
-v1.3 · 2026-11-30 · adapted from the POLS&202 build_ia2_guides.py (v2.4) method.
+v1.5 · 2026-12-03 · adapted from the POLS&202 build_ia2_guides.py (v2.4) method.
+v1.5: final-version pass (Dec 3). Dates re-checked against the Canvas summary pasted Dec 3. Past Nov 30 row and Nov 30-Dec 2 schedule rows removed;
+      schedule restarts Thu Dec 3. Wording only; policy link, hosting note and rubric unchanged.
 v1.3: outline moved to Thu Dec 3 (instructor, Nov 30); Canvas points added (outline 20, final 100, exit interview 30,
       final report 150); Dec 8 due time confirmed 11:59 pm; schedule reworked. New BLOCKING check OUTLINE_CANVAS_UPDATED.
 v1.1: dates checked against the Canvas schedule pasted Nov 29, 2026 (CANVAS_CHECKED = True);
@@ -23,7 +25,7 @@ import sys, os, re, json, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RELEASE = '--release' in sys.argv
-VERSION = 'v1.4 · Dec 1, 2026 · built from IA2_203_Guide_Template.html'
+VERSION = 'v1.5 · Dec 3, 2026 · built from IA2_203_Guide_Template.html'
 
 # ======================= CONFIG: edit here =======================
 CONFIG = {
@@ -33,7 +35,6 @@ CONFIG = {
     'CANVAS_CHECKED': True,
     # Dates: (ISO date, label shown in table, short label for countdown list or None, is_IA2)
     'DATES': [
-        ('2026-11-30', 'Canvas assignment: <strong>Why Israel is in deep trouble: John Mearsheimer with Tom Switzer</strong>, 11:59 pm (the A1 video)', 'Mearsheimer–Switzer assignment (A1 video)', False),
         ('2026-12-03', '<span class="chip ready">IA #2</span> <strong>Second Integrated Assignment: Outline</strong> (20 points), 11:59 pm. Extended from Wed Dec 2; Canvas shows the date that counts', 'IA #2 outline', True),
         ('2026-12-05', 'Late work submission form', 'Late work submission form', False),
         ('2026-12-06', 'Exit Interview &amp; Course Feedback (30 points), 11:59 pm', 'Exit Interview & Course Feedback', False),
@@ -44,9 +45,7 @@ CONFIG = {
     'FINAL_ISO': '2026-12-07',
     'JOURNAL_ISO': '2026-12-08',
     'SCHEDULE': [
-        ('Mon Nov 30 – Tue Dec 1', 'Make your copy of IA #2. Choose one Part A and one Part B question. Paste each prompt\'s step titles in as headings, and write a one-sentence claim for each essay. If you chose A1, watch the Mearsheimer–Switzer video (due Mon Nov 30).'),
-        ('Tue Dec 1 – Wed Dec 2', 'Read your required sources and note pages, paragraphs and timestamps. Start the theory step of each essay using the Framework tab. Paste your relevant News Journal entries and forum posts under the right steps.'),
-        ('Thu Dec 3', '<strong>Submit the outline</strong> (20 points): your headings, your two claims, and a source with a locator under each step. You may submit earlier.'),
+        ('Thu Dec 3', '<strong>Submit the outline tonight</strong> (20 points): your headings, your two claims, and a source with a locator under each step. If you chose A1 and have not watched the Mearsheimer–Switzer video, watch it before you write step 5.'),
         ('Fri Dec 4', 'Draft your Part A essay, one section per step.'),
         ('Sat Dec 5 – Sun Dec 6', 'Draft your Part B essay. Write both introductions and conclusions. Run the pre-submission check (How It\'s Graded tab). Late work submission form due Sat. Exit Interview due Sun.'),
         ('Mon Dec 7', 'Complete the declaration, the reflection and any AI log. <strong>Submit the final.</strong>'),

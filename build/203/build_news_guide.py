@@ -1,5 +1,5 @@
 """Build the POLS&203 Final News Analysis and Report Student Guide.
-v1.0 · 2026-12-01 · companion to build_ia2_203_guide.py (v1.4).
+v1.1 · 2026-12-03 · companion to build_ia2_203_guide.py (v1.5).
 
 How it works
 - News_Guide_Body.html holds every word students see on the page body.
@@ -17,7 +17,7 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RELEASE = '--release' in sys.argv
-VERSION = 'v1.0 · Dec 1, 2026 · built from News_Guide_Body.html'
+VERSION = 'v1.1 · Dec 3, 2026 · built from News_Guide_Body.html'
 PUBLISHED_NOTE = None  # not used
 
 # ---- shared config, read (not run) from the IA #2 build script ----
