@@ -4,7 +4,7 @@ Interactive teaching tool for POLS&202 (Dr. Parakh Hoon, South Puget Sound Commu
 Shows how five layers of time (Multi-Temporal Political Development) and the institutions at each layer combine to produce an election result, for 2024, 2026 and 2028 (conditional), plus a 2028 Electoral College path calculator.
 
 - **Live page:** https://parakhhoon.github.io/202/mtpd-explorer/
-- **Version:** 3.10 · last checked December 2, 2026
+- **Version:** 3.16 · counts last checked December 3, 2026
 - **Not a forecast.** Scenarios A/B/C come from the MTPD framework with odds set by judgment (January 2026). Paths are Electoral College arithmetic.
 
 ## Sources
@@ -70,3 +70,10 @@ For each update: change the number, change its source and date in both the page'
 - No mid-word breaks in diagram labels ("Republica-ns"): words are never split; the label font shrinks to fit, and the Republican-view outcome title is shortened so phone labels stay at 12px or more.
 - Dimmed (unselected) factors raised from 28% to 50% opacity so they stay readable in dark mode.
 - Both 2026 views add "Test the readings (no side needed)": what evidence each reading predicts (referendum, coalition shift, maps, candidates), for students who do not identify with either party. The intro says students need not take a side.
+
+## v3.16 (Dec 5, 2026)
+- Republican view: the outcome panel now opens with the Republican reading in three testable claims (referendum, not realignment; the floor held where it was built; the losses can be won back) and names its rival (coalition slippage).
+- IA #2 table: new row for the Republican view tab; the "floor that held" row now says it sits inside the Democratic view.
+- Social-construction lens in the Republican view no longer attributes a framing to the parties as fact; it labels both as readings.
+- Version stamps reconciled (footer said 3.10; Sources said 3.15). v3.15 changes were not logged here; see GitHub history.
+- No counts changed. Texas canvass (Dec 7), MN-1 certification (Dec 8) and LA-5/LA-6 runoffs (Dec 12) still pending.
