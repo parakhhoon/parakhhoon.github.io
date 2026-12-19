@@ -1,0 +1,64 @@
+{
+  "edition": "4.0",
+  "as_of": "2026-12-19",
+  "modules": [
+    {
+      "id": "SHK-01",
+      "kind": "place",
+      "path": "/shekhawati/atlas/",
+      "stage": "field research",
+      "gaps": [
+        "fourth property identity",
+        "eight photographs pending upload"
+      ]
+    },
+    {
+      "id": "REG-01",
+      "kind": "regional context",
+      "path": "/shekhawati/#region",
+      "stage": "research and planning"
+    },
+    {
+      "id": "JAI-01",
+      "kind": "place",
+      "path": "/jaipur-heritage/",
+      "stage": "research programme",
+      "gaps": [
+        "field archive pending"
+      ]
+    },
+    {
+      "id": "CRF-01",
+      "kind": "theme",
+      "path": "/living-crafts/",
+      "stage": "mixed evidence",
+      "gaps": [
+        "lac workshop not confirmed"
+      ]
+    },
+    {
+      "id": "NAR-01",
+      "kind": "narrative",
+      "path": "/pb-creative/stories/",
+      "stage": "editorial drafts and field records"
+    },
+    {
+      "id": "DIG-01",
+      "kind": "applied project",
+      "path": "/diggi-reimagined/",
+      "stage": "concept",
+      "gaps": [
+        "four room photographs missing",
+        "survey and approval pending"
+      ]
+    }
+  ],
+  "evidence_classes": [
+    "OBS",
+    "ORAL",
+    "DOC",
+    "INT",
+    "VERIFY",
+    "CONCEPT"
+  ]
+}
